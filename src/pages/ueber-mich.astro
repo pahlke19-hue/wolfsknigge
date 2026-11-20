@@ -111,35 +111,20 @@ const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%
       </div>
     </section>
 
-    <!-- VIDEO -->
-    <section class="sec bg-1 vid-sec" id="vorstellung">
-      <span class="tag">Lerne mich kennen</span>
-      <h2 class="lit vid-h" aria-label="Das hier bin ich. In anderthalb Minuten."><span data-words aria-hidden="true">Das hier bin ich.</span> <span data-words class="hot" aria-hidden="true">In anderthalb Minuten.</span></h2>
-      <p class="sub" data-rv>Warum ich zu dir nach Hause komme statt auf den Hundeplatz und warum bei mir kein Hund nach Schema F trainiert wird.</p>
-      <figure class="video" data-rv="z">
-        <video controls playsinline preload="none" poster="/images/rene-video-poster.webp" width="1280" height="720">
-          <source src="/videos/rene-vorstellung.mp4" type="video/mp4">
-          <track kind="captions" src="/videos/rene-vorstellung.de.vtt" srclang="de" label="Deutsch" default>
-        </video>
-      </figure>
-      <div class="vid-after" data-rv>
-        <p class="small">René Pahlke, mobiler Hundetrainer aus Bredenbek. Unterwegs in Kiel, Rendsburg, Eckernförde und Neumünster.</p>
-        <a class="more" href="/kontakt/">Kostenloses Kennenlernen →</a>
+    <!-- STIMMEN: durchlaufendes Band -->
+    <section class="sec bg-1 ticker-sec" id="stimmen">
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <div class="ticker">
+        {[false, true].map((dup) => (
+          <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>
+            {testimonials.map((t) => <li class="tk"><blockquote>„{t.text}“</blockquote><cite>{t.name} <span aria-hidden="true">★★★★★</span></cite></li>)}
+          </ul>
+        ))}
       </div>
     </section>
 
-    <!-- STIMMEN IM CHAT-STIL -->
-    <section class="sec bg-2" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
-      <ul class="chat">
-        {testimonials.map((t) => (
-          <li class="msg"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><blockquote>„{t.text}“</blockquote><cite>{t.name} <span aria-hidden="true">★★★★★</span></cite></li>
-        ))}
-      </ul>
-    </section>
-
     <!-- LEHRMEISTER ELIX & SUKA -->
-    <section class="sec bg-1" id="geschichte">
+    <section class="sec bg-2" id="geschichte">
       <span class="tag">Meine größten Lehrmeister</span>
       <h2 class="lit" aria-label="Zwei Hunde, von denen ich unendlich viel gelernt habe."><span data-words aria-hidden="true">Zwei Hunde, von denen ich</span> <span data-words class="hot" aria-hidden="true">unendlich viel</span> <span data-words aria-hidden="true">gelernt habe.</span></h2>
       <p class="sub" data-rv>Keine Bücher haben mich so viel gelehrt wie diese zwei. Sie sind der Grund, warum ich heute tue, was ich tue.</p>
@@ -166,7 +151,7 @@ const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%
     </section>
 
     <!-- PRAXISERFAHRUNG -->
-    <section class="sec bg-2" id="praxis">
+    <section class="sec bg-1" id="praxis">
       <div class="fw-text" data-stagger>
         <span class="tag">Praxiserfahrung</span>
         <h2 class="lit" aria-label="Mich schockt so schnell nichts mehr."><span data-words aria-hidden="true">Mich schockt so schnell</span> <span data-words class="hot" aria-hidden="true">nichts mehr.</span></h2>
@@ -178,6 +163,23 @@ const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%
     </section>
 
     <div class="wordband" aria-hidden="true"><div class="wb-track">{[...wordband, ...wordband].map((w) => <span>{w}</span>)}</div></div>
+
+    <!-- VIDEO -->
+    <section class="sec bg-2 vid-sec" id="vorstellung">
+      <span class="tag">Lerne mich kennen</span>
+      <h2 class="lit vid-h" aria-label="Das hier bin ich. In anderthalb Minuten."><span data-words aria-hidden="true">Das hier bin ich.</span> <span data-words class="hot" aria-hidden="true">In anderthalb Minuten.</span></h2>
+      <p class="sub" data-rv>Warum ich zu dir nach Hause komme statt auf den Hundeplatz und warum bei mir kein Hund nach Schema F trainiert wird.</p>
+      <figure class="video" data-rv="z">
+        <video controls playsinline preload="none" poster="/images/rene-video-poster.webp" width="1280" height="720">
+          <source src="/videos/rene-vorstellung.mp4" type="video/mp4">
+          <track kind="captions" src="/videos/rene-vorstellung.de.vtt" srclang="de" label="Deutsch" default>
+        </video>
+      </figure>
+      <div class="vid-after" data-rv>
+        <p class="small">René Pahlke, mobiler Hundetrainer aus Bredenbek. Unterwegs in Kiel, Rendsburg, Eckernförde und Neumünster.</p>
+        <a class="more" href="/kontakt/">Kostenloses Kennenlernen →</a>
+      </div>
+    </section>
 
     <!-- AUSBILDUNG -->
     <section class="sec bg-1" id="qualifikation">

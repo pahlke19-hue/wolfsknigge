@@ -68,7 +68,10 @@ a.tm .tm-a{color:var(--orange)}
 .sym-body .ok-k{display:block;margin-bottom:8px}
 .sym-ic.num{font:800 12px/1 var(--display);letter-spacing:.04em}
 .cta-row{display:grid;gap:10px;margin-top:24px}
+/* Über mich: Video steht weiter unten, normaler Abschnittsabstand statt Anschluss ans Profil */
+#vorstellung.bg-2{padding-top:72px}
 @media (min-width:960px){
+  #vorstellung.bg-2{padding-top:120px}
   .ocard.txt{min-height:0}
   .trust4{grid-column:2;margin-top:0;font-size:14px}
   .wg{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}

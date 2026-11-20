@@ -209,14 +209,12 @@ const zahlung = [
 
 const gutZuWissen = [
   "Alle Preise gelten pro Mensch-Hund-Team.",
-  "Anfahrt: erste 25 km ab Bredenbek frei, darüber 30 ct pro gefahrenem km (Hin- und Rückfahrt).",
   "Das Kennenlerngespräch ist kostenlos.",
   "Trainiert wird dort, wo das Problem entsteht, nicht auf dem Hundeplatz.",
 ];
 
 const faq = [
   { q: "Sind die Preise verhandelbar?", a: `Nein. Die Preise sind fair kalkuliert und für alle gleich. Über die Pakete sparst du bis zu ${maxErsparnis} € gegenüber dem Einzelpreis.` },
-  { q: "Was kostet die Anfahrt?", a: "Die ersten 25 km Entfernung ab Bredenbek sind frei. Wohnst du weiter weg, kommen 30 Cent pro gefahrenem Kilometer dazu (Hin- und Rückfahrt), aber nur für die Strecke über die 25 km hinaus. Beispiel: 30 km Entfernung = 3 € pro Termin. Was bei dir konkret anfällt, sage ich dir vorher, keine Überraschungen." },
   { q: "Wie und wann zahle ich?", a: "Wie es für dich am einfachsten ist: bar, mit EC- oder Kreditkarte, per PayPal, Klarna, Apple Pay oder Google Pay. Bei Paketen vorab, bei Einzelterminen nach der Stunde. Eine ordentliche Rechnung bekommst du immer." },
   { q: "Was ist im Kennenlerngespräch enthalten?", a: "Ein kostenloses Telefonat (ca. 15–20 Min.), in dem wir eure Situation besprechen und schauen, ob ich der richtige Trainer für euch bin. Unverbindlich, ohne Verkaufsdruck." },
   { q: "Kann ich später noch auf ein Paket aufstocken?", a: "Ja. Wenn du erst einzeln startest und dann ein Paket buchst, rechne ich die bereits genommenen Stunden fair an." },
@@ -242,9 +240,9 @@ const PORTAL_HINWEIS = "Die Buchung läuft sicher über mein Kursportal 123Hunde
         <span class="b">Training, das</span>
         <span class="b grad">sich lohnt.</span>
       </h1>
-      <div class="ph-cta">
+      <div class="ph-cta" style="grid-template-columns:1fr">
         <a class="btn btn-orange" href={PORTAL} target="_blank" rel="noopener noreferrer">Direkt buchen<svg aria-hidden="true"><use href="#i-cal"/></svg></a>
-        <a class="btn btn-ghost" href={WA} target="_blank" rel="noopener noreferrer">Frage per WhatsApp</a>
+        <a class="btn btn-wa" href={WA} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Frage per WhatsApp</a>
       </div>
       <p class="ph-note">{PORTAL_HINWEIS}</p>
     </div>

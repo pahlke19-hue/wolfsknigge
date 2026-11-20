@@ -65,13 +65,11 @@ const waText = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen
             <p class="hidden" aria-hidden="true"><label>Bitte dieses Feld leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
             <div class="fgrid" data-stagger>
               <div class="fld" data-rv><label for="name">Dein Name *</label><input class="inp" type="text" name="name" id="name" required placeholder="Max Mustermann" /></div>
-              <div class="fld" data-rv><label for="ort">Wohnort &amp; Ortsteil</label><input class="inp" type="text" name="ort" id="ort" placeholder="Kiel, Schreventeich" /></div>
-              <div class="fld" data-rv><label for="phone">Telefonnummer (für den Rückruf)</label><input class="inp" type="tel" name="phone" id="phone" placeholder="0151 1234567" /></div>
-              <div class="fld" data-rv><label for="email">E-Mail-Adresse *</label><input class="inp" type="email" name="email" id="email" required placeholder="deine-mail@adresse.de" /></div>
+              <div class="fld" data-rv><label for="ort">Wohnort &amp; Ortsteil *</label><input class="inp" type="text" name="ort" id="ort" required placeholder="Kiel, Schreventeich" /></div>
+              <div class="fld" data-rv style="grid-column:1/-1"><label for="email">E-Mail-Adresse *</label><input class="inp" type="email" name="email" id="email" required placeholder="deine-mail@adresse.de" /></div>
             </div>
-            <div class="fld" data-rv><label for="erreichbarkeit">Wann bist du telefonisch gut erreichbar?</label><input class="inp" type="text" name="erreichbarkeit" id="erreichbarkeit" placeholder="z.B. werktags ab 17 Uhr" /></div>
             <div class="fsplit">
-              <div class="fld" data-rv><label for="message">Worum geht es? *</label><textarea class="inp" name="message" id="message" rows="4" required placeholder="Beschreib kurz euer Anliegen (z.B. Leinenpöbeln, Angst, Welpenstart)."></textarea></div>
+              <div class="fld" data-rv><label for="message">Worum geht es? (optional)</label><textarea class="inp" name="message" id="message" rows="4" placeholder="Beschreib kurz euer Anliegen (z.B. Leinenpöbeln, Angst, Welpenstart)."></textarea></div>
             </div>
             <p class="consent">Mit dem Absenden willigst du in die Verarbeitung deiner Daten zur Kontaktaufnahme ein. Details findest du in der <a href="/dsgvo/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
             <button class="btn btn-orange" type="submit">Nachricht an René senden<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
