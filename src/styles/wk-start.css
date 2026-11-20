@@ -1,0 +1,69 @@
+/* Startseite (Entwurf D): nur Ergänzungen zu wk.css.
+   Inhalte aus der bisherigen Startseite, die im Muster nicht vorkommen
+   (Hero-Hinweis, "Ich helfe dir bei", Wegweiser, Video-Overlay, Untertitel, Transkript). */
+
+/* Links im Fließtext: orange, nicht unterstrichen */
+.sheet .sub a,.sym-body a,.bio a{color:var(--orange);text-decoration:none}
+
+/* Hero: Handy- und Desktop-Varianten der Buttons */
+.hero .d-only{display:none}
+.hero-hint{margin-top:2px;text-align:center;font-size:12.5px;color:rgba(255,255,255,.6);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero-cta .btn-ghost svg{color:var(--orange)}
+
+/* Einstieg: "Ich helfe dir bei" */
+.helps{margin-top:24px}
+.helps-l{display:block;margin-bottom:10px;font-size:13px;font-weight:300;color:rgba(255,255,255,.5)}
+.helps-row,.weg{display:flex;flex-wrap:wrap;gap:8px}
+.helps-row a,.weg a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font:600 .84rem/1.2 var(--display);color:rgba(255,255,255,.85);text-decoration:none;transition:border-color .2s ease,color .2s ease}
+.helps-row a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.helps-row a:hover,.weg a:hover{border-color:rgba(249,115,22,.5);color:#fff}
+
+/* Angebote: Wegweiser */
+.weg{margin-top:22px}
+.ocard[id]{scroll-margin-top:16px}
+
+/* Video: Untertext, Play-Overlay, Untertitel, Transkript, Abschluss */
+.vid-sec{display:flex;flex-direction:column}
+.vid-col{display:contents}
+.vid-sec .press{order:1}
+.vid-after{order:2;display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:24px}
+.vid-sec .sub{margin-top:12px}
+.video{position:relative}
+.video video{object-position:68% center}
+.vid-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:linear-gradient(180deg,rgba(10,10,11,.15),rgba(10,10,11,.55));transition:background .3s ease}
+.vid-play-ico{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--orange);box-shadow:0 0 50px rgba(249,115,22,.55);transition:transform .25s ease}
+.vid-play-ico svg{width:30px;height:30px;margin-left:4px}
+.vid-play:active .vid-play-ico{transform:scale(.94)}
+.vid-play-txt{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--display);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.vid-play-len{font-size:12px;font-weight:500;color:rgba(255,255,255,.7);padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14)}
+@media (hover:hover){
+  .vid-play:hover{background:linear-gradient(180deg,rgba(10,10,11,.05),rgba(10,10,11,.45))}
+  .vid-play:hover .vid-play-ico{transform:scale(1.07)}
+}
+.video video::cue{background:rgba(10,10,11,.78);color:#fff;font-family:var(--text);font-size:.9em;line-height:1.4}
+.vid-caption{min-height:3.4em;margin-top:12px;scroll-margin-bottom:104px;color:rgba(255,255,255,.9);font-size:clamp(.95rem,3.6vw,1.05rem);line-height:1.55;text-wrap:balance}
+.vid-tx{margin-top:18px;border-top:1px solid var(--line2)}
+.vid-tx > summary{display:flex;align-items:center;gap:9px;padding:16px 2px;list-style:none;cursor:pointer;font:600 14px/1.3 var(--display);color:rgba(255,255,255,.6);transition:color .2s ease}
+.vid-tx > summary::-webkit-details-marker{display:none}
+.vid-tx > summary::before{content:"";flex:none;width:7px;height:7px;margin-bottom:2px;border-right:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(45deg);transition:transform .25s ease}
+.vid-tx[open] > summary::before{transform:rotate(-135deg);margin-bottom:-2px}
+.vid-tx > summary:hover{color:#fff}
+.vid-tx p{margin-bottom:14px;font-size:14.5px;line-height:1.75;font-weight:300;color:rgba(255,255,255,.6)}
+.vid-note{font-size:13px;font-weight:300;color:rgba(255,255,255,.45)}
+
+@media (prefers-reduced-motion:reduce){.vid-play-ico{transition:none}}
+
+@media (min-width:960px){
+  .hero .m-only{display:none}
+  .hero .d-only{display:inline}
+  .hero-cta .btn.d-only{display:flex}
+  .hero-hint{display:none}
+  .sheet [id]{scroll-margin-top:90px}
+
+  .first .helps{grid-column:1;margin-top:0}
+
+  .vid-sec{display:grid}
+  .vid-col{display:block}
+  .vid-sec .press{margin-top:30px}
+  .vid-after{margin-top:22px}
+}

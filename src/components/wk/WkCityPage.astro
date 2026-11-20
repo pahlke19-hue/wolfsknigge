@@ -1,0 +1,441 @@
+---
+// Redesign D: Stadtseite (Design aus public/muster-b-stadt-kiel.html).
+// Gleiche Props, Inhalte, Schema und Logik wie src/components/CityPage.astro.
+// Wird direkt in <WkLayout> der Stadtseite gerendert (liefert Hero + <main class="sheet">).
+import "../../styles/wk-stadt.css";
+
+interface Feature { text: string; bold?: string; }
+interface Props {
+  city: string;
+  title: string;
+  heroSubtitle: string;
+  heroImage: string;
+  features: Feature[];
+  introH2: string;
+  introParagraphs: string[];
+  extraContent?: string[];
+  routeImage: string;
+  routeImageAlt: string;
+  anamneseText: string;
+  welpenText: string;
+  ortsFaq: { frage: string; antwort: string }[];
+  landingPage?: boolean;
+}
+
+const { landingPage = false, ...p } = Astro.props as Props;
+
+// "Text <span>Hervorhebung</span> Rest" in Teile zerlegen
+const split = (s: string) => ({
+  before: s.split('<span>')[0],
+  highlight: s.includes('<span>') ? s.split('<span>')[1].split('</span>')[0] : '',
+  after: s.includes('</span>') ? s.split('</span>')[1] : '',
+});
+const titleParts = split(p.title);
+const h2Parts = split(p.introH2);
+const h2Label = (h2Parts.before + h2Parts.highlight + h2Parts.after).trim();
+
+// Symptom-Check (Reihenfolge = Chip-Deeplinks, wie Startseite)
+const painPoints = [
+  { id: "sym-leine", icon: '<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>', title: "Leinenpöbeln", text: "Kaum ein anderer Hund in Sicht und dein Hund dreht komplett durch. Jeder Spaziergang ein Nervenspiel." },
+  { id: "sym-angst", icon: '<circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>', title: "Angst und Panik", text: "Gewitter, Böller, fremde Menschen. Was für andere normal ist, löst bei deinem Hund puren Stress aus." },
+  { id: "sym-rueckruf", icon: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>', title: "Kein Rückruf", text: "Er kommt. Aber nur wenn er Lust hat. In dem Moment, wo es zählt, ist er weg." },
+  { id: "sym-stadt", icon: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>', title: "Reizüberflutung in der Stadt", text: "Radfahrer, Kinderwagen, Skater. Alles wird zum Trigger. Entspanntes Stadtleben? Fehlanzeige." },
+  { id: "sym-basics", icon: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>', title: "Basics funktionieren nicht", text: "Sitz klappt zu Hause prima. Auf der Straße ist er wie ausgewechselt. Du weißt nicht warum." },
+  { id: "sym-ersthund", icon: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>', title: "Überfordert als Ersthundebesitzer", text: "Niemand hat dir erklärt wie das wirklich geht. YouTube-Videos bringen dich nicht weiter." },
+];
+
+const testimonials = [
+  { name: "Jori K.", text: "Man merkt, dass er sich wirklich für uns interessiert und helfen möchte die Problempunkte anzugehen." },
+  { name: "Kim R.", text: "Wir fühlen uns nach etlichen Trainerwechseln von René wirklich verstanden und gut bei ihm aufgehoben mit unseren Problemen." },
+  { name: "Astrid J.", text: "Ich kann diesen gewaltfreien aber sehr konsequenten Hundetrainer nur wärmstens empfehlen." },
+  { name: "Ina L.", text: "Wir haben dir innerhalb so kurzer Zeit wirklich deutliche positive Veränderung unserer Hündin zu verdanken!" },
+  { name: "Mi W.", text: "René strahlt absolute Ruhe aus und überträgt das auch auf Mensch und Tier." },
+  { name: "Uwe L.", text: "René konnte durch seine ruhige und sehr dem Tier zugewandte Art, erste Erfolge erzielen …" },
+  { name: "Antje P.", text: "Seine Trainingsmethoden sind sehr verständlich und helfen uns super im Alltag." },
+  { name: "Christina M.", text: "Professionelle, freundliche Hundeschule. Gerne wieder!" },
+];
+
+const allCities = [
+  { city: "Kiel", href: "/hundeschule-kiel/", text: "Training an Kiellinie und Schrevenpark.", image: "/images/hundeplatz_kiel.webp" },
+  { city: "Rendsburg", href: "/hundeschule-rendsburg/", text: "Training am Kanal und in Büdelsdorf.", image: "/images/rendsburg-900.webp" },
+  { city: "Eckernförde", href: "/hundeschule-eckernfoerde/", text: "Training an Hafen und Strand.", image: "/images/social_walk_eckernfoerde-1200.webp" },
+  { city: "Neumünster", href: "/hundeschule-neumuenster/", text: "Training am See und im Stadtwald.", image: "/images/neumuenster-1200.webp" },
+];
+const otherCities = allCities.filter((c) => c.city !== p.city);
+
+// Radar: Positionen wie Muster B
+const blips = [
+  { city: "Kiel", style: "left:78.2%;top:46.2%;--d:.91s", label: "left:-10px;top:12px" },
+  { city: "Eckernförde", style: "left:55.2%;top:25.2%;--d:.13s", label: "left:12px;top:-6px" },
+  { city: "Rendsburg", style: "left:39.7%;top:50%;--d:3s", label: "right:10px;top:-22px" },
+  { city: "Neumünster", style: "left:68.9%;top:79.6%;--d:1.63s", label: "right:12px;top:-5px" },
+];
+
+const pressLogos = [
+  { src: "/images/RTL_Nord_Logo.svg", alt: "RTL Nord", width: 47 },
+  { src: "/images/Kieler_Nachrichten_Logo.svg", alt: "Kieler Nachrichten", width: 87 },
+  { src: "/images/Landeszeitung_Logo.svg", alt: "Landeszeitung", width: 41 },
+];
+
+const faq = p.ortsFaq;
+const [introFirst, ...introRest] = p.introParagraphs;
+const [extraFirst, ...extraRest] = p.extraContent ?? [];
+
+const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20";
+const orte = ["Kiel", "Rendsburg", "Eckernförde", "Neumünster", "Umland"];
+const formName = `kontakt-${p.city.toLowerCase()}`;
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map((f)=>({"@type":"Question",name:f.frage,acceptedAnswer:{"@type":"Answer",text:f.antwort.replace(/<[^>]+>/g, "")}}))})} />
+
+<section class="phero city-hero" id="start">
+  <img class="phero-img" src={p.heroImage} alt="" width="900" height="1600" fetchpriority="high" />
+  <div class="phero-shade" aria-hidden="true"></div>
+  <header class="top">
+    <a class="logo" href="/" aria-label="WolfsKnigge Startseite"><img src="/images/logo.svg" alt="WolfsKnigge Hundetraining" width="58" height="44" /></a>
+  </header>
+  <div class="phero-copy">
+    <p class="pill"><i aria-hidden="true"></i>Mobile Hundeschule {p.city} · Schleswig-Holstein</p>
+    <h1 class="ph-h city-h1">{titleParts.before}{titleParts.highlight && <span class="grad">{titleParts.highlight}</span>}{titleParts.after}</h1>
+    <div class="ph-cta">
+      <a class="btn btn-wa" href={WA} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Per WhatsApp schreiben</a>
+      <a class="btn btn-orange" href={landingPage ? "#kontakt-formular" : "/kontakt/#formular"}>Rückruf anfordern<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="ph-note">Kostenloses Kennenlernen, unverbindlich.</p>
+  </div>
+</section>
+
+<main class="sheet" id="inhalt">
+  <span class="grab" aria-hidden="true"></span>
+
+  <!-- EINSTIEG -->
+  <section class="sec first" id="hallo">
+    <p class="lead" data-rv>{p.heroSubtitle}</p>
+    <div class="help" id="hero-chips" data-rv>
+      <span>Ich helfe dir bei:</span>
+      <a href="#sym-leine">Leinenaggression</a><a href="#sym-angst">Angst</a><a href="#sym-rueckruf">Rückruf &amp; Jagd</a><a href="/welpengruppe/">Welpen</a>
+    </div>
+    <ul class="proof" data-stagger>
+      <li data-rv><b><span class="grad">300+</span></b>Glückliche Teams</li>
+      <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><svg aria-hidden="true"><use href="#i-g"/></svg><span class="grad">5,0</span></b>15 Bewertungen ↗</a></li>
+      <li data-rv><b>&lt; 24<span style="color:var(--orange)">h</span></b>Antwortzeit</li>
+    </ul>
+  </section>
+
+  <!-- VIDEO + BEKANNT AUS -->
+  <section class="sec vid-sec" id="vorstellung">
+    <h2 class="vid-h lit" aria-label="Du hast schon einiges probiert. Und trotzdem läuft’s nicht rund."><span data-words aria-hidden="true">Du hast schon einiges probiert.</span> <span data-words class="hot" aria-hidden="true">Und trotzdem läuft’s nicht rund.</span></h2>
+    <p class="vid-sub" data-rv>Anderthalb Minuten, in denen ich dir erzähle, warum ich in {p.city} zu dir nach Hause komme statt auf den Hundeplatz und warum bei mir kein Hund nach Schema F trainiert wird.</p>
+    <figure class="video" data-rv="z">
+      <video controls playsinline preload="none" poster="/images/rene-video-poster.webp" width="1280" height="720">
+        <source src="/videos/rene-vorstellung.mp4" type="video/mp4" />
+        <track kind="captions" src="/videos/rene-vorstellung.de.vtt" srclang="de" label="Deutsch" default />
+        Dein Browser kann dieses Video nicht abspielen.
+      </video>
+    </figure>
+    <div class="press" data-rv>
+      <p class="plabel">Bekannt aus</p>
+      <div class="press-row" data-stagger>
+        {pressLogos.map((logo) => (
+          <span class="press-chip" data-rv="pop"><img src={logo.src} alt={logo.alt} width={logo.width} height="20" loading="lazy" /></span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- KOMMT DIR DAS BEKANNT VOR? -->
+  <section class="sec bg-1" id="probleme">
+    <h2 class="lit" aria-label="Kommt dir das bekannt vor?"><span data-words aria-hidden="true">Kommt dir das</span> <span data-words class="hot" aria-hidden="true">bekannt vor?</span></h2>
+    <p class="sub" data-rv>Tipp an, was bei euch los ist. Eins öffnet sich, das vorige klappt wieder zu.</p>
+    <div class="syms" data-stagger>
+      {painPoints.map((pp) => (
+        <details class="sym" name="symptom" id={pp.id} data-rv>
+          <summary>
+            <span class="sym-ic"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={pp.icon}></svg></span>
+            <span class="sym-t">{pp.title}</span>
+            <span class="sym-x"><svg aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </summary>
+          <div class="sym-body"><p>{pp.text}</p></div>
+        </details>
+      ))}
+    </div>
+    <p class="sym-cta" data-rv>Euer Thema ist nicht dabei? <a href={landingPage ? "#kontakt-formular" : "/kontakt/"}>Schreib mir kurz, wir klären das →</a></p>
+  </section>
+
+  <!-- STIMMEN -->
+  <section class="sec bg-2" id="stimmen">
+    <span class="tag" data-rv>Erfahrungen</span>
+    <h2 class="lit" aria-label="Über 300 Teams. Hier sind ein paar."><span data-words aria-hidden="true">Über</span> <span data-words class="hot" aria-hidden="true">300 Teams.</span> <span data-words aria-hidden="true">Hier sind ein paar.</span></h2>
+    <ul class="chat">
+      {testimonials.map((t, i) => (
+        <li class="msg"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><blockquote>„{t.text}“</blockquote><cite>{t.name} {i === 0 ? <span aria-label="5 von 5 Sternen">★★★★★</span> : <span aria-hidden="true">★★★★★</span>}</cite></li>
+      ))}
+    </ul>
+    <div class="g-card" data-rv>
+      <div class="num"><svg aria-hidden="true"><use href="#i-g"/></svg>5,0</div>
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <p>15 Bewertungen auf Google, alle mit fünf Sternen.</p>
+      <a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer">Alle Bewertungen lesen ↗</a>
+    </div>
+  </section>
+
+  <!-- ANGEBOTE / STARTER-PAKET (Landingpage) -->
+  {landingPage ? (
+    <section class="sec bg-1" id="starter-paket">
+      <span class="tag" data-rv>Dein optimaler Einstieg in {p.city}</span>
+      <h2 class="lit" aria-label="Das Starter-Paket für schnellen Erfolg."><span data-words aria-hidden="true">Das</span> <span data-words class="hot" aria-hidden="true">Starter-Paket</span> <span data-words aria-hidden="true">für schnellen Erfolg.</span></h2>
+      <p class="sub" data-rv>Die optimale Kombination aus umfassender Analyse und direktem Einzeltraining im Alltag. Wir legen das Fundament für eure harmonische Zukunft.</p>
+      <div class="stack flow">
+        <div class="ocard pkg" style="--k:0" data-rv>
+          <div class="ob">
+            <span class="otag">Empfohlener Einstieg</span>
+            <h3>Starter-Paket</h3>
+            <p>Perfekt für Teams, die vor einer konkreten Herausforderung stehen (z.B. Leinenführigkeit, Begegnungen, Rückruf) und eine nachhaltige Lösung suchen.</p>
+            <ul>
+              <li><span><strong>Ausführliche Verhaltensanalyse</strong> Auswertung deines Fragebogens, ca. 90-120 Min. Analyse bei dir vor Ort.</span></li>
+              <li><span><strong>2x Einzelstunde (je 60 Min.)</strong> Praktisches 1:1 Training an euren individuellen Problemstellen.</span></li>
+              <li><span><strong>Klarer Weg nach vorn</strong> Du weißt genau, woran ihr arbeitet und in welcher Reihenfolge.</span></li>
+              <li><span><strong>Messenger-Support</strong> Rückfragen zwischen den Stunden unkompliziert per WhatsApp.</span></li>
+            </ul>
+            <div class="orow"><span class="price">270 €<small>Gesamtpreis</small></span><span class="statt">Regulär 310 €</span></div>
+            <a href="#kontakt-formular" class="btn btn-orange">Jetzt anfragen</a>
+            <p class="sp-note">Keine versteckten Kosten. Preise inkl. MwSt. Anfahrt bis 25 km ab Bredenbek frei, darüber 0,30 € pro gefahrenem km.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="sec bg-1" id="angebote">
+      <span class="tag" data-rv>Angebote in {p.city}</span>
+      <h2 class="lit" aria-label="Training, das zu euch passt."><span data-words aria-hidden="true">Training, das zu euch</span> <span data-words class="hot" aria-hidden="true">passt.</span></h2>
+      <p class="sub" data-rv>Drei Einstiege, je nachdem, wo ihr gerade steht. <a href="/hund-poebelt-an-der-leine/">Leinenpöbeln</a>, Angst, Aggression: Jedes ernsthafte Training beginnt mit der Verhaltensanalyse. Wer direkt durchstarten will, nimmt das Starter-Paket.</p>
+      <div class="stack">
+        <a class="ocard feat" style="--k:0" href="/anamnesegesprach/">
+          <figure><img src="/images/anamnese_termin_im_park.webp" alt="Verhaltensanalyse: Ersttermin mit Hund im Park" width="700" height="525" loading="lazy" /><span class="otag">Hier startet jedes Training</span></figure>
+          <div class="ob"><span class="ok-k">Ersttermin vor Ort</span><h3>Verhaltensanalyse</h3><p>{p.anamneseText}</p><div class="orow"><span class="price">130 €<small>einmalig</small></span></div><span class="go">Termin anfragen<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="ocard pkg" style="--k:1" href="/preise/#pakete">
+          <div class="ob"><span class="otag">Meistgekauft</span><span class="ok-k">Verhaltensanalyse + 2 Einzelstunden</span><h3>Starter-Paket</h3><p>Der ideale Einstieg: Analyse, Plan und zwei Trainings, als aufeinander aufbauendes Paket, das direkt Wirkung zeigt.</p>
+            <ul><li>1× Verhaltensanalyse (90 Min.)</li><li>2× Einzelstunde (60 Min.)</li><li>Individueller Trainingsplan</li></ul>
+            <div class="orow"><span class="price">270 €</span><span class="statt">310 €</span><span class="save">40 € sparen</span></div><span class="go">Starter-Paket ansehen<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="ocard" style="--k:2" href="/welpengruppe/">
+          <figure><img src="/images/welpe_mit_kuscheltier.webp" alt="Welpe kuschelt mit einem orangen Plüschtier" width="1000" height="667" loading="lazy" /><span class="otag">Ich habe einen Welpen</span></figure>
+          <div class="ob"><span class="ok-k">Welpenschule {p.city}</span><h3>Welpenkurs</h3><p>{p.welpenText}</p><p>8 Termine in der Gruppe, oder einzeln zuhause für 80 €</p><div class="orow"><span class="price">185 €</span></div><span class="go">Zum Welpenkurs<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="ocard" style="--k:3" href="/junghundegruppe/">
+          <figure><img src="/images/hundetraining_am_nok-1200.webp" alt="Gruppentraining am Nord-Ostsee-Kanal" width="1200" height="1600" loading="lazy" style="object-position:50% 58%" /></figure>
+          <div class="ob"><span class="ok-k">5 Monate bis 2 Jahre</span><h3>Junghundegruppe</h3><p>Sa &amp; So 10 Uhr</p><div class="orow"><span class="price">25 €</span></div><span class="go">Zur Junghundegruppe<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="ocard" style="--k:4" href="/grunderziehungsgruppe/">
+          <figure><img src="/images/grunderziehungsgruppe.webp" alt="Grunderziehungsgruppe: mehrere Hundeteams auf einer Wiese" width="800" height="533" loading="lazy" /><span class="otag">Alltag und Basics</span></figure>
+          <div class="ob"><span class="ok-k">Kleingruppe</span><h3>Grunderziehung</h3><p>Einstieg jederzeit</p><div class="orow"><span class="price">25 €</span></div><span class="go">Zur Grunderziehung<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="ocard" style="--k:5" href="/einzelstunde/">
+          <figure><img src="/images/rene_unterordnung.webp" alt="Einzelstunde: René übt mit einem Hund auf der Wiese" width="500" height="750" loading="lazy" style="object-position:50% 42%" /></figure>
+          <div class="ob"><span class="ok-k">1:1 Coaching im Alltag</span><h3>Einzelstunde</h3><div class="orow"><span class="price">90 €</span></div><span class="go">Zur Einzelstunde<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </div>
+      <a class="more" href="/preise/" data-rv>Alle Leistungen &amp; Preise →</a>
+    </section>
+  )}
+
+  <!-- TRAINER IN DER STADT (SEO-Text) -->
+  <section class="sec bg-2 prof-sec" id="rene">
+    <figure class="cover" data-rv="z"><img src={p.routeImage} alt={p.routeImageAlt} width="600" height="750" loading="lazy" style="object-position:50% 28%" /></figure>
+    <div class="prof">
+      <img class="prof-ava" src="/images/rene_mit_tierschutzhund.webp" alt="René Pahlke mit Hund" width="88" height="88" loading="lazy" data-rv="pop" />
+      <h2 class="lit" aria-label={h2Label}>{h2Parts.before.trim() && <span data-words aria-hidden="true">{h2Parts.before.trim()}</span>} {h2Parts.highlight && <span data-words class="hot" aria-hidden="true">{h2Parts.highlight}</span>} {h2Parts.after.trim() && <span data-words aria-hidden="true">{h2Parts.after.trim()}</span>}</h2>
+      <p class="handle" data-rv>Dein Trainer in {p.city}</p>
+      <ul class="stats" data-stagger>
+        <li data-rv><b class="grad">300+</b>Teams erfolgreich begleitet</li>
+        <li data-rv><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li data-rv><b>35 km</b>mobil um Bredenbek</li>
+      </ul>
+      <div class="bio" data-rv>
+        <p set:html={introFirst}></p>
+        {introRest.length > 0 && (
+          <details>
+            <summary>Weiterlesen</summary>
+            {introRest.map((para) => <p set:html={para}></p>)}
+          </details>
+        )}
+      </div>
+      <div class="creds" data-stagger>
+        <span class="cred" data-rv><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>Spezialist für Problemverhalten</span>
+        <span class="cred" data-rv><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.15 12 6l7.74 4.15L12 14.3 4.26 10.15ZM6.5 11.5V16c0 1 2.5 2.5 5.5 2.5s5.5-1.5 5.5-2.5v-4.5"/></svg><a href="/vortraege/">VHS-Dozent</a></span>
+        <span class="cred" data-rv><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>300+ Teams begleitet</span>
+      </div>
+      <a class="more" href="/ueber-mich/" data-rv>Mehr über mich →</a>
+    </div>
+  </section>
+
+  <!-- FÜNF GRÜNDE (Zählwerk) -->
+  <section class="sec bg-1" id="features">
+    <span class="tag" data-rv>Warum es in {p.city} klappt</span>
+    <h2 class="lit" aria-label={`Fünf Gründe, warum es bei dir in ${p.city} klappt.`}><span data-words aria-hidden="true">Fünf Gründe, warum es bei dir in</span> <span data-words class="hot" aria-hidden="true">{p.city}</span> <span data-words aria-hidden="true">klappt.</span></h2>
+    <div class="steps">
+      <div class="odo" aria-hidden="true"><div class="odo-win"><div class="odo-strip">{p.features.map((_, i) => <span>{i + 1}</span>)}</div></div><small>von {p.features.length}</small></div>
+      <ol class="step-list">
+        {p.features.map((f) => (
+          <li><h3 set:html={f.bold}></h3><p>{f.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- WO WIR TRAINIEREN (SEO-Text) -->
+  {extraFirst && (
+    <section class="sec bg-2" id="trainingsorte">
+      <span class="tag" data-rv>Training vor Ort</span>
+      <h2 class="lit" aria-label={`Wo wir in ${p.city} trainieren.`}><span data-words aria-hidden="true">Wo wir in</span> <span data-words class="hot" aria-hidden="true">{p.city}</span> <span data-words aria-hidden="true">trainieren.</span></h2>
+      <div class="bio prose" data-rv>
+        <p set:html={extraFirst}></p>
+        {extraRest.length > 0 && (
+          <details>
+            <summary>Weiterlesen</summary>
+            {extraRest.map((para) => <p set:html={para}></p>)}
+          </details>
+        )}
+      </div>
+    </section>
+  )}
+
+  <!-- STRECKE: Radar + andere Städte -->
+  <section class="sec bg-1" id="strecke">
+    <span class="tag" data-rv>Auch in der Nachbarschaft</span>
+    <h2 class="lit" aria-label={`Nicht nur in ${p.city} unterwegs.`}><span data-words aria-hidden="true">Nicht nur in</span> <span data-words class="hot" aria-hidden="true">{p.city}</span> <span data-words aria-hidden="true">unterwegs.</span></h2>
+    <p class="sub" data-rv>Von Bredenbek aus fahre ich im Umkreis von 35 km zu dir, also auch in die Orte zwischen den vier Städten.</p>
+    <div class="radar" role="img" aria-label="Karte des Einsatzgebiets: 35-Kilometer-Radius um Bredenbek mit Kiel, Rendsburg, Eckernförde und Neumünster" data-rv="z">
+      <div class="rings"></div>
+      <div class="sweep"></div>
+      <span class="km">35-KM-RADIUS</span>
+      <span class="blip home" style="left:50%;top:50%"><i></i><b style="left:-34px;top:16px">Bredenbek</b></span>
+      {blips.map((b) => (
+        <span class={b.city === p.city ? "blip here" : "blip"} style={b.style}><i></i><b style={b.label}>{b.city}</b></span>
+      ))}
+    </div>
+    <p class="map-note" data-rv>Dein Ort fehlt auf der Karte? Frag kurz nach, meist liegt er im Gebiet.</p>
+    <div class="cities three" data-stagger>
+      {otherCities.map((s) => (
+        <a class="city" href={s.href} data-rv><img src={s.image} alt={`Hundetraining in ${s.city}`} loading="lazy" /><span class="shade"></span><span class="ct"><h3>{s.city}</h3><p>{s.text}</p><span class="go-c">Mehr →</span></span></a>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec bg-2" id="faq">
+    <span class="tag" data-rv>Kurz vorm Ziel</span>
+    <h2 class="lit" aria-label={`Fragen zum Training in ${p.city}.`}><span data-words aria-hidden="true">Fragen zum Training in</span> <span data-words class="hot" aria-hidden="true">{p.city}.</span></h2>
+    <div class="faqs" data-stagger>
+      {faq.map((item) => (
+        <details class="faq" name="faq" data-rv><summary>{item.frage}<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="fa" set:html={item.antwort}></p></details>
+      ))}
+    </div>
+    <p class="sub faq-more" data-rv>Allgemeine Fragen zu Ablauf, Methoden und Kosten beantworte ich auf der <a href="/faq/">FAQ-Seite</a>.</p>
+  </section>
+
+  <!-- ZIEL: WhatsApp-Baukasten / Kontakt-Formular (Landingpage) -->
+  {landingPage ? (
+    <section class="sec bg-1 ziel" id="kontakt-formular">
+      <div class="halo" aria-hidden="true"></div>
+      <span class="tag" data-rv>Ziel · Erstgespräch & Anfrage</span>
+      <h2 class="lit" aria-label="Starter-Paket anfragen."><span data-words aria-hidden="true">Starter-Paket</span><br /><span data-words class="hot" aria-hidden="true">anfragen.</span></h2>
+      <p class="sub" data-rv>Beschreibe kurz eure aktuelle Situation. Ich melde mich innerhalb von 24 Stunden bei dir.</p>
+      <div class="composer" data-rv>
+        <form name={formName} method="POST" data-netlify="true" netlify-honeypot="bot-field" class="cform" action="/thanks-formular/">
+          <input type="hidden" name="form-name" value={formName} />
+          <p class="hidden" aria-hidden="true">
+            <label>Bitte dieses Feld leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <input type="hidden" name="stadt" value={p.city} />
+          <input type="hidden" name="herkunft" value="" />
+          <input type="hidden" name="paket" value="Starter-Paket" />
+          <div><label for="name">Dein Name *</label><input type="text" name="name" id="name" required placeholder="Max Mustermann" /></div>
+          <div><label for="ort">Wohnort & Ortsteil *</label><input type="text" name="ort" id="ort" required placeholder={`${p.city}, Zentrum`} /></div>
+          <div><label for="phone">Telefonnummer *</label><input type="tel" name="phone" id="phone" required placeholder="0151 1234567" /></div>
+          <div><label for="email">E-Mail-Adresse *</label><input type="email" name="email" id="email" required placeholder="deine-mail@adresse.de" /></div>
+          <div><label for="hund-info">Name & Rasse des Hundes</label><input type="text" name="hund-info" id="hund-info" placeholder="Bello, Schäferhund Mix" /></div>
+          <div><label for="hund-alter">Alter des Hundes</label><input type="text" name="hund-alter" id="hund-alter" placeholder="z.B. 2 Jahre" /></div>
+          <div class="ffull"><label for="message">Details zu eurem Verhalten/Problem *</label><textarea name="message" id="message" rows="5" required placeholder="Bitte beschreibe kurz eure aktuelle Situation (z.B. Leinenpöbeln, Angst, Aggressivität bei Hundebegegnungen, etc.)."></textarea></div>
+          <div class="fdsgvo">
+            <input type="checkbox" name="dsgvo" id={`dsgvo-${p.city.toLowerCase()}`} required />
+            <label for={`dsgvo-${p.city.toLowerCase()}`}>Ich willige ein, dass meine Daten zum Zwecke der Kontaktaufnahme verarbeitet werden. Details findest du in der <a href="/dsgvo/" target="_blank">Datenschutzerklärung</a>. *</label>
+          </div>
+          <button type="submit" class="btn btn-orange">Jetzt Starter-Paket anfragen<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+      </div>
+    </section>
+  ) : (
+    <section class="sec bg-1 ziel" id="ziel">
+      <div class="halo" aria-hidden="true"></div>
+      <span class="tag" data-rv>Ziel · Kostenlos kennenlernen</span>
+      <h2 class="lit" aria-label={`Bereit für entspanntes Gassigehen in ${p.city}?`}><span data-words aria-hidden="true">Bereit für entspanntes</span><br /><span data-words class="hot" aria-hidden="true">Gassigehen in {p.city}?</span></h2>
+      <p class="sub" data-rv>Kostet nichts, verpflichtet zu nichts. Du erzählst mir, was bei euch los ist, und ich sage dir ehrlich, ob und wie ich helfen kann.</p>
+      <div class="composer" data-rv>
+        <div class="js-only">
+          <h3>Worum geht es?</h3>
+          <div class="opts" data-k="anliegen" role="group" aria-label="Anliegen wählen">
+            <button class="chip" type="button" aria-pressed="false">Leinenpöbeln</button>
+            <button class="chip" type="button" aria-pressed="false">Angst</button>
+            <button class="chip" type="button" aria-pressed="false">Rückruf</button>
+            <button class="chip" type="button" aria-pressed="false">Welpe</button>
+            <button class="chip" type="button" aria-pressed="false">Alltag und Basics</button>
+            <button class="chip" type="button" aria-pressed="false">Etwas anderes</button>
+          </div>
+          <h3>Wo wohnt ihr?</h3>
+          <div class="opts" data-k="ort" role="group" aria-label="Wohnort wählen">
+            {orte.map((o) => <button class="chip" type="button" aria-pressed={o === p.city ? "true" : "false"}>{o}</button>)}
+          </div>
+          <h3>Wie geht’s am liebsten weiter? <small>(optional)</small></h3>
+          <div class="opts" data-k="weiter" role="group" aria-label="Wie es weitergehen soll">
+            <button class="chip" type="button" aria-pressed="false" data-line="Termin gerne direkt hier per WhatsApp">Termin direkt per WhatsApp</button>
+            <button class="chip" type="button" aria-pressed="false" data-line="Gerne kurz telefonieren">Kurz telefonieren</button>
+          </div>
+          <h3>Deine Nachricht</h3>
+          <p class="bubble" id="bubble" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-wa" id="waSend" href={`${WA}${encodeURIComponent(p.city)}%0A%0AHier%20ist%20Platz%20f%C3%BCr%20deinen%20Text%3A%20`} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp schreiben</a>
+        <div class="talk-alt">
+          <a class="btn btn-ghost" href="/kontakt/">Kontaktformular</a>
+          <a class="btn btn-ghost" href="tel:+4915147736042"><svg aria-hidden="true"><use href="#i-phone"/></svg>Anrufen</a>
+        </div>
+      </div>
+      <div class="ziel-trust" data-stagger>
+        <span data-rv><svg aria-hidden="true"><use href="#i-check-c"/></svg>Kostenlos &amp; unverbindlich</span>
+        <span data-rv><svg aria-hidden="true"><use href="#i-clock"/></svg>Antwort meist &lt; 24 h</span>
+        <span data-rv><svg aria-hidden="true"><use href="#i-pin"/></svg>Anfahrt im 35-km-Radius</span>
+      </div>
+    </section>
+  )}
+  <figure class="walk"><img src="/images/rene_suka_wald.webp" alt="René und Suka gehen nebeneinander einen Waldweg entlang" width="1200" height="1600" loading="lazy" data-par /></figure>
+</main>
+
+{landingPage && (
+  <script is:inline>
+    (function () {
+      try {
+        var f = document.querySelector('form[name^="kontakt-"]');
+        if (!f || !f.elements["herkunft"]) return;
+        var src = "direkt";
+        var ref = document.referrer || "";
+        if (ref) {
+          var u = new URL(ref);
+          src = u.hostname === location.hostname ? u.pathname : u.hostname;
+        }
+        var ad = /[?&#](gclid|gbraid|wbraid)=/i.test(ref + "&" + location.search + location.hash);
+        f.elements["herkunft"].value = src + " | Anzeige: " + (ad ? "ja" : "nein");
+      } catch (e) {}
+    })();
+  </script>
+)}
+
+<script is:inline>
+  // Chips "Ich helfe dir bei": Ziel-Symptom aufklappen
+  document.querySelectorAll('#hero-chips a[href^="#sym-"]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var t = document.querySelector(chip.getAttribute('href'));
+      if (t && t.tagName === 'DETAILS') t.open = true;
+    });
+  });
+</script>

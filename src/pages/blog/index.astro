@@ -1,5 +1,6 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import WkLayout from "../../layouts/WkLayout.astro";
+import "../../styles/wk-blog.css";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft))
@@ -11,140 +12,99 @@ const fmt = (d: Date) =>
 const [featured, ...rest] = posts;
 ---
 
-<Layout title="Hunde-Blog: Tipps vom Hundetrainer | WolfsKnigge" description="Tipps, Methoden und Geschichten aus dem Trainingsalltag. Hundeerziehung in Kiel, Rendsburg, Eckernförde und Neumünster.">
+<WkLayout title="Hunde-Blog: Tipps vom Hundetrainer | WolfsKnigge" description="Tipps, Methoden und Geschichten aus dem Trainingsalltag. Hundeerziehung in Kiel, Rendsburg, Eckernförde und Neumünster.">
 
-  <!-- HERO -->
-  <section class="relative overflow-clip pt-32 pb-16 lg:pt-40 lg:pb-24">
-    <div class="absolute -top-[200px] right-[-100px] w-[600px] h-[600px] rounded-full pointer-events-none blob-float" style="background: radial-gradient(circle, rgba(249,115,22,.12), transparent 70%);"></div>
-    <div class="absolute top-[200px] left-[-150px] w-[500px] h-[500px] rounded-full pointer-events-none blob-float-rev" style="background: radial-gradient(circle, rgba(54,255,243,.06), transparent 70%);"></div>
-
-    <div class="relative max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="inline-flex items-center gap-2.5 bg-white/8 backdrop-blur-md border border-white/12 text-white font-medium text-[13px] px-4 py-2 rounded-full mb-7">
-        <span class="relative flex h-2 w-2">
-          <span class="absolute inline-flex h-full w-full rounded-full bg-orange opacity-75 ping-slow"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-orange"></span>
-        </span>
-        Tipps · News · Geschichten aus dem Training
-      </div>
-
-      <h1 class="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-white mb-6 text-[clamp(2.5rem,7vw,5.5rem)]">
-        <span class="block">Blog &</span>
-        <span class="block text-gradient-orange italic">Hunde-Wissen.</span>
-      </h1>
-
-      <p class="text-white/60 text-[clamp(1rem,1.6vw,1.2rem)] max-w-[640px] leading-relaxed font-light">
-        Was ich im Alltag mit Problemverhalten, Stress, Angst und Aggression sehe - und was wirklich hilft. Praxis statt Floskeln.
-      </p>
+  <section class="ahero idx" id="start">
+    <header class="top">
+      <a class="logo" href="/" aria-label="WolfsKnigge Startseite"><img src="/images/logo.svg" alt="WolfsKnigge Hundetraining" width="58" height="44"></a>
+    </header>
+    <div class="in">
+      <p class="pill"><i aria-hidden="true"></i>Tipps · News · Geschichten aus dem Training</p>
+      <h1 class="a-h idx-h"><span class="block">Blog &amp;</span><span class="block grad">Hunde-Wissen.</span></h1>
+      <p class="idx-intro">Was ich im Alltag mit Problemverhalten, Stress, Angst und Aggression sehe - und was wirklich hilft. Praxis statt Floskeln.</p>
     </div>
   </section>
 
-  {featured && (
-    <!-- FEATURED ARTICLE -->
-    <section class="relative pb-12">
-      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-        <article class="reveal group block relative overflow-hidden rounded-3xl border border-white/8 bg-anthrazit-2 transition-all hover:border-orange/30">
-          <div class="grid lg:grid-cols-2 gap-0">
-            <div class="relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden">
-              <img
-                src={featured.data.heroImage}
-                alt={featured.data.heroAlt}
-                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="eager"
-                width="1600" height="1000"
-              />
-              <div class="absolute inset-0 bg-gradient-to-r from-anthrazit-2/60 via-transparent to-transparent lg:block hidden"></div>
+  <main class="sheet" id="inhalt">
+    <span class="grab" aria-hidden="true"></span>
+
+    <section class="sec bg-2 idx-sec" id="beitraege">
+      <div class="pgrid">
+        {featured && (
+          <article class="pc reveal pc-feat">
+            <figure><img src={featured.data.heroImage} alt={featured.data.heroAlt} width="1024" height="640" loading="eager"></figure>
+            <div class="pc-b">
+              <span class="pc-k">{featured.data.category} · Aktuell</span><h3><a href={`/${featured.id}/`}>{featured.data.title}</a></h3>
+              <p>{featured.data.excerpt}</p>
+              <span class="pc-lese">Lesen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <div class="pc-m"><span>{fmt(featured.data.pubDate)}</span>{featured.data.readingTime && <span>{featured.data.readingTime} Lesezeit</span>}</div>
             </div>
-            <div class="p-7 sm:p-10 lg:p-14 flex flex-col justify-center">
-              <div class="flex items-center gap-3 text-[12px] uppercase tracking-[0.16em] text-orange font-semibold mb-5">
-                <span>{featured.data.category}</span>
-                <span class="w-1 h-1 rounded-full bg-white/30"></span>
-                <span class="text-white/50">Aktuell</span>
-              </div>
-              <h2 class="font-display font-extrabold tracking-[-0.025em] leading-[1.08] text-white text-[clamp(1.6rem,3vw,2.6rem)] mb-5 group-hover:text-gradient-orange transition-colors">
-                <a href={`/${featured.id}/`} class="after:absolute after:inset-0 after:content-['']">{featured.data.title}</a>
-              </h2>
-              <p class="text-white/65 leading-relaxed text-[15px] sm:text-[16px] mb-7 line-clamp-4">
-                {featured.data.excerpt}
-              </p>
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3 text-[13px] text-white/60">
-                  <span>{fmt(featured.data.pubDate)}</span>
-                  {featured.data.readingTime && (
-                    <>
-                      <span class="w-1 h-1 rounded-full bg-white/25"></span>
-                      <span>{featured.data.readingTime} Lesezeit</span>
-                    </>
-                  )}
-                </div>
-                <span class="inline-flex items-center gap-2 text-orange font-display font-semibold text-sm group-hover:gap-3 transition-all">
-                  Lesen
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </span>
-              </div>
+          </article>
+        )}
+        {rest.map((post) => (
+          <article class="pc reveal">
+            <figure><img src={post.data.heroImage} alt={post.data.heroAlt} width="1024" height="640" loading="lazy"><span class="pc-cat">{post.data.category}</span></figure>
+            <div class="pc-b">
+              <h3><a href={`/${post.id}/`}>{post.data.title}</a></h3>
+              <p>{post.data.excerpt}</p>
+              <div class="pc-m"><span>{fmt(post.data.pubDate)}</span>{post.data.readingTime && <span>{post.data.readingTime}</span>}</div>
             </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec bg-1 ticker-sec" id="stimmen">
+      <a class="g-line" data-rv href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <div class="ticker">
+        <ul class="tk-track"><li class="tk"><blockquote>„Man merkt, dass er sich wirklich für uns interessiert und helfen möchte die Problempunkte anzugehen.“</blockquote><cite>Jori K. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir fühlen uns nach etlichen Trainerwechseln von René wirklich verstanden und gut bei ihm aufgehoben mit unseren Problemen.“</blockquote><cite>Kim R. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Ich kann diesen gewaltfreien aber sehr konsequenten Hundetrainer nur wärmstens empfehlen.“</blockquote><cite>Astrid J. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir haben dir innerhalb so kurzer Zeit wirklich deutliche positive Veränderung unserer Hündin zu verdanken!“</blockquote><cite>Ina L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René strahlt absolute Ruhe aus und überträgt das auch auf Mensch und Tier.“</blockquote><cite>Mi W. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René konnte durch seine ruhige und sehr dem Tier zugewandte Art, erste Erfolge erzielen …“</blockquote><cite>Uwe L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Seine Trainingsmethoden sind sehr verständlich und helfen uns super im Alltag.“</blockquote><cite>Antje P. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Professionelle, freundliche Hundeschule. Gerne wieder!“</blockquote><cite>Christina M. <span aria-hidden="true">★★★★★</span></cite></li></ul>
+        <ul class="tk-track" aria-hidden="true"><li class="tk"><blockquote>„Man merkt, dass er sich wirklich für uns interessiert und helfen möchte die Problempunkte anzugehen.“</blockquote><cite>Jori K. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir fühlen uns nach etlichen Trainerwechseln von René wirklich verstanden und gut bei ihm aufgehoben mit unseren Problemen.“</blockquote><cite>Kim R. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Ich kann diesen gewaltfreien aber sehr konsequenten Hundetrainer nur wärmstens empfehlen.“</blockquote><cite>Astrid J. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir haben dir innerhalb so kurzer Zeit wirklich deutliche positive Veränderung unserer Hündin zu verdanken!“</blockquote><cite>Ina L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René strahlt absolute Ruhe aus und überträgt das auch auf Mensch und Tier.“</blockquote><cite>Mi W. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René konnte durch seine ruhige und sehr dem Tier zugewandte Art, erste Erfolge erzielen …“</blockquote><cite>Uwe L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Seine Trainingsmethoden sind sehr verständlich und helfen uns super im Alltag.“</blockquote><cite>Antje P. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Professionelle, freundliche Hundeschule. Gerne wieder!“</blockquote><cite>Christina M. <span aria-hidden="true">★★★★★</span></cite></li></ul>
+      </div>
+    </section>
+
+    <section class="sec bg-2 ziel" id="ziel">
+      <div class="halo" aria-hidden="true"></div>
+      <span class="tag">Kennenlerngespräch</span>
+      <h2 class="lit" aria-label="Theorie ist gut. Aber dein Hund braucht Training in echten Situationen."><span data-words aria-hidden="true">Theorie ist gut. Aber dein Hund braucht Training in</span> <span data-words class="hot" aria-hidden="true">echten Situationen.</span></h2>
+      <p class="sub" data-rv>Wenn du dir einen Termin sichern willst - bei dir zuhause, an deiner echten Gassirunde, in deinem Alltag - schreib mir.</p>
+      <div class="composer" data-rv>
+        <div class="js-only">
+          <h3>Worum geht es?</h3>
+          <div class="opts" data-k="anliegen" role="group" aria-label="Anliegen wählen">
+            <button class="chip" type="button" aria-pressed="false">Leinenpöbeln</button>
+            <button class="chip" type="button" aria-pressed="false">Angst</button>
+            <button class="chip" type="button" aria-pressed="false">Rückruf</button>
+            <button class="chip" type="button" aria-pressed="false">Welpe</button>
+            <button class="chip" type="button" aria-pressed="false">Alltag und Basics</button>
+            <button class="chip" type="button" aria-pressed="false">Etwas anderes</button>
           </div>
-        </article>
-      </div>
-    </section>
-  )}
-
-  {rest.length > 0 && (
-    <!-- ARTICLE GRID -->
-    <section class="relative pb-32">
-      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {rest.map((post) => (
-            <article class="reveal group relative flex flex-col bg-anthrazit-2 border border-white/8 rounded-2xl overflow-hidden transition-all hover:border-orange/30 hover:-translate-y-1">
-              <div class="relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={post.data.heroImage}
-                  alt={post.data.heroAlt}
-                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                  width="1024" height="640"
-                />
-                <div class="absolute top-3 left-3 inline-flex items-center bg-black/60 backdrop-blur-md text-orange text-[11px] uppercase tracking-[0.14em] font-semibold px-3 py-1.5 rounded-full border border-white/10">
-                  {post.data.category}
-                </div>
-              </div>
-              <div class="p-6 flex flex-col flex-1">
-                <h3 class="font-display font-bold text-white text-[1.15rem] leading-[1.25] tracking-[-0.02em] mb-3 group-hover:text-orange-glow transition-colors line-clamp-3">
-                  <a href={`/${post.id}/`} class="after:absolute after:inset-0 after:content-['']">{post.data.title}</a>
-                </h3>
-                <p class="text-white/55 text-[14.5px] leading-relaxed mb-5 line-clamp-3 flex-1">
-                  {post.data.excerpt}
-                </p>
-                <div class="flex items-center justify-between text-[12.5px] text-white/55 pt-4 border-t border-white/5">
-                  <span>{fmt(post.data.pubDate)}</span>
-                  {post.data.readingTime && <span>{post.data.readingTime}</span>}
-                </div>
-              </div>
-            </article>
-          ))}
+          <h3>Wo wohnt ihr?</h3>
+          <div class="opts" data-k="ort" role="group" aria-label="Wohnort wählen">
+            <button class="chip" type="button" aria-pressed="false">Kiel</button>
+            <button class="chip" type="button" aria-pressed="false">Rendsburg</button>
+            <button class="chip" type="button" aria-pressed="false">Eckernförde</button>
+            <button class="chip" type="button" aria-pressed="false">Neumünster</button>
+            <button class="chip" type="button" aria-pressed="false">Umland</button>
+          </div>
+          <h3>Wie geht’s am liebsten weiter? <small>(optional)</small></h3>
+          <div class="opts" data-k="weiter" role="group" aria-label="Wie es weitergehen soll">
+            <button class="chip" type="button" aria-pressed="false" data-line="Termin gerne direkt hier per WhatsApp">Termin direkt per WhatsApp</button>
+            <button class="chip" type="button" aria-pressed="false" data-line="Gerne kurz telefonieren">Kurz telefonieren</button>
+          </div>
+          <h3>Deine Nachricht</h3>
+          <p class="bubble" id="bubble" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-wa" id="waSend" href="https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20%0A%0AHier%20ist%20Platz%20f%C3%BCr%20deinen%20Text%3A%20" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp schreiben</a>
+        <div class="talk-alt">
+          <a class="btn btn-ghost" href="/kontakt/">Kontaktformular</a>
+          <a class="btn btn-ghost" href="tel:+4915147736042"><svg aria-hidden="true"><use href="#i-phone"/></svg>Anrufen</a>
         </div>
       </div>
-    </section>
-  )}
-
-  <!-- CTA -->
-  <section class="relative pb-24">
-    <div class="max-w-[1100px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange/15 via-anthrazit-2 to-anthrazit-3 border border-orange/20 p-8 sm:p-12 lg:p-16">
-        <div class="absolute -top-20 -right-20 w-[400px] h-[400px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,.18), transparent 70%);"></div>
-        <div class="relative">
-          <h2 class="font-display font-extrabold text-white text-[clamp(1.6rem,3.4vw,2.4rem)] tracking-[-0.025em] leading-[1.1] mb-5 max-w-[640px]">
-            Theorie ist gut. Aber dein Hund braucht Training in <span class="text-gradient-orange italic">echten Situationen</span>.
-          </h2>
-          <p class="text-white/70 text-[16px] leading-relaxed max-w-[560px] mb-7">
-            Wenn du dir einen Termin sichern willst - bei dir zuhause, an deiner echten Gassirunde, in deinem Alltag - schreib mir.
-          </p>
-          <a href="/kontakt/" class="shine inline-flex items-center justify-center gap-2.5 rounded-full bg-orange text-white font-display font-semibold px-7 py-3.5 text-[15px] transition-all shadow-[0_0_60px_rgba(249,115,22,0.35)] hover:bg-orange-dark hover:scale-[1.03]">
-            Kennenlerngespräch
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-        </div>
+      <div class="ziel-trust" data-stagger>
+        <span data-rv><svg aria-hidden="true"><use href="#i-check-c"/></svg>Kostenlos &amp; unverbindlich</span>
+        <span data-rv><svg aria-hidden="true"><use href="#i-clock"/></svg>Antwort meist &lt; 24 h</span>
+        <span data-rv><svg aria-hidden="true"><use href="#i-pin"/></svg>Anfahrt im 35-km-Radius</span>
       </div>
-    </div>
-  </section>
-
-</Layout>
+    </section>
+  </main>
+</WkLayout>

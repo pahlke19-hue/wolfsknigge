@@ -1,5 +1,6 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import WkLayout from "../layouts/WkLayout.astro";
+import "../styles/wk-einfach.css";
 
 const kategorien = [
   {
@@ -38,8 +39,8 @@ const kategorien = [
     icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
     faqs: [
       { q: "Was muss ich zum Training mitbringen?", a: "Normale Führleine (keine Flexi), gut sitzendes Geschirr oder Halsband, viele kleine weiche Leckerlis. Beim ersten Termin: Nachweis Haftpflichtversicherung und Impfpass." },
-      { q: "Was bedeutet §11 Sachkunde?", a: "Nach §11 Tierschutzgesetz braucht man eine behördlich anerkannte Sachkundeprüfung, um gewerblich mit Hunden zu arbeiten. Heißt: Mein Wissen wurde geprüft, nicht nur behauptet." },
-      { q: "Sind die Preise verhandelbar?", a: "Nein. Die Preise sind fair kalkuliert und für alle gleich. Über die Pakete sparst du bis zu 17 % gegenüber dem Einzelpreis." },
+      { q: "Was bedeutet §11 Sachkunde?", a: "Nach §11 Tierschutzgesetz braucht man eine behördlich anerkannte Sachkundeprüfung, um gewerblich mit Hunden zu arbeiten. Die habe ich abgelegt. Das ist keine Auszeichnung, sondern die Grundvoraussetzung für diese Arbeit." },
+      { q: "Sind die Preise verhandelbar?", a: "Nein. Die Preise sind fair kalkuliert und für alle gleich. Über die Pakete sparst du bis zu 150 € gegenüber dem Einzelpreis." },
       { q: "Wie erreiche ich dich am besten?", a: "Per WhatsApp, Telefon oder Kontaktformular. Antwort innerhalb von 24 Stunden, meistens schneller." },
     ],
   },
@@ -62,157 +63,76 @@ const faqSchema = {
 };
 ---
 
-<Layout title="FAQ & Häufige Fragen | WolfsKnigge Hundeschule" description="Antworten auf die häufigsten Fragen zu Methoden, Ablauf und Preisen. Mobile Hundeschule für Kiel, Rendsburg, Eckernförde und Neumünster.">
+<WkLayout title="FAQ & Häufige Fragen | WolfsKnigge Hundeschule" description="Antworten auf die häufigsten Fragen zu Methoden, Ablauf und Preisen. Mobile Hundeschule für Kiel, Rendsburg, Eckernförde und Neumünster.">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
 
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-
-  <!-- HERO -->
-  <section class="relative overflow-clip" style="min-height: 55svh; background: #0a0a0b;">
-
-    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at 30% 50%, rgba(249,115,22,.18), transparent 60%);"></div>
-    <div class="absolute top-0 right-0 w-[700px] h-[700px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,.08), transparent 70%);"></div>
-
-    <div class="relative flex flex-col justify-end" style="min-height: 55svh; padding-bottom: env(safe-area-inset-bottom, 0px);">
-      <div class="w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 pt-32">
-
-        <div class="hero-reveal inline-flex items-center gap-2.5 bg-white/8 backdrop-blur-md border border-white/12 text-white font-medium text-[13px] px-4 py-2 rounded-full mb-7">
-          <span class="relative flex h-2 w-2">
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-orange"></span>
-          </span>
-          FAQ · Antworten auf einen Blick
-        </div>
-
-        <h1 class="font-display font-extrabold tracking-[-0.04em] leading-[0.92] mb-7">
-          <span class="hero-reveal hero-reveal-d1 block text-[clamp(2.8rem,8vw,6.5rem)] text-white">Was viele</span>
-          <span class="hero-reveal hero-reveal-d2 block text-[clamp(2.8rem,8vw,6.5rem)] text-gradient-orange italic">vorher fragen.</span>
-        </h1>
-
-        <p class="hero-reveal hero-reveal-d4 text-[clamp(1rem,2vw,1.2rem)] text-white/60 mb-2 leading-relaxed max-w-[600px] font-light">
-          Bevor du jemanden an deinen Hund lässt, willst du wissen, woran du bist.
-          <span class="text-white font-medium">Völlig richtig so.</span>
-        </p>
-      </div>
+  <section class="pagehead" id="start">
+    <header class="ptop">
+      <a class="logo" href="/" aria-label="WolfsKnigge Startseite"><img src="/images/logo.svg" alt="WolfsKnigge Hundetraining" width="58" height="44"></a>
+    </header>
+    <div class="ph-in">
+      <p class="pill"><i aria-hidden="true"></i>FAQ · Antworten auf einen Blick</p>
+      <h1 class="pg-h">Was viele <span class="grad">vorher fragen.</span></h1>
+      <p class="pg-p">Bevor du jemanden an deinen Hund lässt, willst du wissen, woran du bist. <strong>Völlig richtig so.</strong></p>
     </div>
   </section>
 
-  <!-- BIG STATEMENT -->
-  <section class="relative py-24 md:py-40 bg-anthrazit overflow-hidden noise">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,.08), transparent 60%);"></div>
-    <div class="relative max-w-[900px] mx-auto px-5 sm:px-6 lg:px-8 text-center">
-      <span class="reveal inline-block text-orange font-semibold uppercase text-[13px] tracking-[0.3em] mb-5">Bevor's losgeht</span>
-      <h2 class="reveal reveal-delay-1 text-3xl md:text-[clamp(2rem,6vw,4.5rem)] font-display font-extrabold text-white leading-[1.05] tracking-tight mb-6">
-        Ein guter Trainer hat auf deine Fragen
-        <span class="block text-gradient-orange mt-2">eine klare Antwort.</span>
-      </h2>
-      <p class="reveal reveal-delay-2 text-[clamp(1rem,2vw,1.35rem)] text-white/50 max-w-[700px] mx-auto leading-relaxed font-light">
-        Keine Ausreden, kein Fachchinesisch, kein „das wird schon". Hier steht, wie ich arbeite, was es kostet und was du erwarten kannst. Den Rest klären wir beim Kennenlernen.
-      </p>
-    </div>
-  </section>
+  <main class="sheet" id="inhalt">
+    <span class="grab" aria-hidden="true"></span>
 
-  <!-- KATEGORIEN -->
-  {kategorien.map((kat, ki) => (
-    <section class={`py-20 md:py-28 ${ki % 2 === 0 ? 'bg-anthrazit-2' : 'bg-anthrazit'}`}>
-      <div class="max-w-[900px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="mb-10 flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-orange/10 border border-orange/25 flex items-center justify-center text-orange flex-shrink-0">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={kat.icon}></svg>
-          </div>
-          <div>
-            <span class="reveal block text-orange font-semibold uppercase text-[11px] tracking-[0.3em] mb-1">Kategorie {String(ki + 1).padStart(2, '0')}</span>
-            <h2 class="reveal reveal-delay-1 text-2xl md:text-4xl font-display font-extrabold text-white tracking-tight leading-[1.1]">
-              {kat.label}
-            </h2>
-          </div>
-        </div>
-        <div class="space-y-3">
-          {kat.faqs.map((f, i) => (
-            <details name="faq" class={`reveal reveal-delay-${(i % 4) + 1} group bg-anthrazit-3 rounded-2xl border border-white/5 hover:border-orange/20 transition-colors overflow-hidden`}>
-              <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer list-none">
-                <span class="font-display font-bold text-white text-base md:text-lg group-hover:text-orange transition-colors">{f.q}</span>
-                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange/10 border border-orange/20 flex items-center justify-center text-orange transition-transform group-open:rotate-45">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-                </span>
-              </summary>
-              <div class="px-6 pb-6 text-white/55 leading-relaxed text-[15px]">{f.a}</div>
-            </details>
-          ))}
-        </div>
-      </div>
+    <section class="sec bg-2 stmt" id="statement">
+      <span class="tag" data-rv>Bevor's losgeht</span>
+      <h2 data-rv>Ein guter Trainer hat auf deine Fragen <span class="grad">eine klare Antwort.</span></h2>
+      <p class="sub" data-rv>Keine Ausreden, kein Fachchinesisch, kein „das wird schon". Hier steht, wie ich arbeite, was es kostet und was du erwarten kannst. Den Rest klären wir beim Kennenlernen.</p>
     </section>
-  ))}
 
-  <!-- FAKTEN STRIP -->
-  <div class="bg-orange py-5">
-    <div class="max-w-[900px] mx-auto px-5 grid grid-cols-3 gap-4 text-center text-white">
-      <div>
-        <div class="font-display font-extrabold text-2xl sm:text-3xl leading-none">300+</div>
-        <div class="text-[11px] sm:text-xs uppercase tracking-[0.12em] font-semibold text-white/80 mt-1">Teams begleitet</div>
-      </div>
-      <div class="border-x border-white/20">
-        <div class="font-display font-extrabold text-2xl sm:text-3xl leading-none">5,0 ★</div>
-        <div class="text-[11px] sm:text-xs uppercase tracking-[0.12em] font-semibold text-white/80 mt-1">aus 15 Bewertungen</div>
-      </div>
-      <div>
-        <div class="font-display font-extrabold text-2xl sm:text-3xl leading-none">35 km</div>
-        <div class="text-[11px] sm:text-xs uppercase tracking-[0.12em] font-semibold text-white/80 mt-1">mobil um Bredenbek</div>
-      </div>
-    </div>
-  </div>
+    {kategorien.map((kat, ki) => (
+      <section class={`sec ${ki % 2 === 0 ? "bg-1" : "bg-2"}`} id={`kat-${ki + 1}`}>
+        <div class="wrap">
+          <div class="cat-head" data-rv="l">
+            <span class="sym-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={kat.icon}></svg></span>
+            <div><span class="tag">Kategorie {String(ki + 1).padStart(2, "0")}</span><h2>{kat.label}</h2></div>
+          </div>
+          <div class="faqs cat-list" data-stagger>
+            {kat.faqs.map((f) => (
+              <details class="faq" name="faq" data-rv><summary>{f.q}<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="fa">{f.a}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
 
-  <!-- WEITERFÜHREND -->
-  <section class="py-20 md:py-32 bg-anthrazit-2">
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="reveal inline-block text-orange font-semibold uppercase text-[13px] tracking-[0.3em] mb-4">Tiefer einsteigen</span>
-        <h2 class="reveal reveal-delay-1 text-3xl md:text-[clamp(2rem,5vw,3.8rem)] font-display font-extrabold text-white tracking-tight leading-[1.05]">
-          Wo soll's für dich <span class="text-gradient-orange">weitergehen?</span>
-        </h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5">
-        {angebote.map((a, i) => (
-          <a
-            href={a.href}
-            class={`reveal reveal-delay-${i + 1} group relative bg-anthrazit-3 rounded-3xl p-8 border border-white/4 hover:border-orange/30 hover:-translate-y-1 transition-all duration-500 overflow-hidden block`}
-          >
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange to-orange-dark opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <svg class="w-8 h-8 mb-5 text-orange/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={a.icon}></svg>
-            <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-orange transition-colors">{a.title}</h3>
-            <p class="text-[14px] text-white/60 leading-relaxed mb-4">{a.text}</p>
-            <div class="inline-flex items-center gap-1.5 text-orange text-sm font-semibold">
-              Mehr erfahren
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </div>
-          </a>
+    <section class="sec bg-1 proof-sec" id="fakten">
+      <ul class="proof" data-stagger>
+        <li data-rv><b>300+</b>Teams begleitet</li>
+        <li data-rv><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li data-rv><b>35 km</b>mobil um Bredenbek</li>
+      </ul>
+    </section>
+
+    <section class="sec bg-2" id="weiter">
+      <span class="tag" data-rv>Tiefer einsteigen</span>
+      <h2 data-rv>Wo soll's für dich <span class="grad">weitergehen?</span></h2>
+      <div class="lcards" data-stagger>
+        {angebote.map((a) => (
+          <a class="lcard" href={a.href} data-rv><span class="sym-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={a.icon}></svg></span><h3>{a.title}</h3><p>{a.text}</p><span class="go">Mehr erfahren<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FINAL CTA -->
-  <section class="relative py-24 md:py-48 bg-anthrazit overflow-hidden noise">
-    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(249,115,22,.18), transparent 60%);"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none" style="background: rgba(249,115,22,.06);"></div>
-    <div class="relative max-w-[800px] mx-auto px-5 sm:px-8 lg:px-12 text-center">
-      <span class="reveal inline-block text-orange font-semibold uppercase text-[13px] tracking-[0.3em] mb-6">Deine Frage war nicht dabei?</span>
-      <h2 class="reveal reveal-delay-1 text-4xl md:text-[clamp(2.5rem,7vw,5.5rem)] font-display font-extrabold text-white mb-6 tracking-tight leading-[0.95]">
-        Dann frag <span class="text-gradient-orange">direkt</span>.
-      </h2>
-      <p class="reveal reveal-delay-2 text-[clamp(1rem,2vw,1.3rem)] text-white/50 mb-10 font-light">Das Kennenlerngespräch ist kostenlos. Antwort innerhalb von 24 Stunden.</p>
-      <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-3.5 justify-center">
-        <a href="https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20%0AZeit%20f%C3%BCr%20Anruf/Termin%3A%20" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display font-semibold px-10 py-[18px] text-[17px] transition-all shadow-[0_0_80px_rgba(37,211,102,0.25)] hover:scale-[1.03] active:scale-95">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.845L.057 23.428a.5.5 0 0 0 .614.614l5.638-1.47A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-          WhatsApp schreiben
-        </a>
-        <a href="/kontakt/" class="shine group inline-flex items-center justify-center gap-2.5 rounded-full bg-orange hover:bg-orange-dark text-white font-display font-semibold px-10 py-[18px] text-[17px] transition-all shadow-[0_0_80px_rgba(249,115,22,0.3)] hover:scale-[1.03] active:scale-95">
-          Jetzt fragen
-          <svg class="w-[18px] h-[18px] group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
+    <section class="sec bg-1 fin" id="frage">
+      <div class="halo" aria-hidden="true"></div>
+      <span class="tag" data-rv>Deine Frage war nicht dabei?</span>
+      <h2 data-rv>Dann frag <span class="grad">direkt</span>.</h2>
+      <p class="sub" data-rv>Das Kennenlerngespräch ist kostenlos. Antwort innerhalb von 24 Stunden.</p>
+      <div class="fin-cta" data-rv="z">
+        <a class="btn btn-wa" href="https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20%0A%0AHier%20ist%20Platz%20f%C3%BCr%20deinen%20Text%3A%20" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp schreiben</a>
+        <a class="btn btn-orange" href="/kontakt/">Jetzt fragen<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="reveal reveal-delay-3 mt-5">
-        <a href="tel:+4915147736042" class="text-white/50 hover:text-white text-[15px] font-medium transition-colors">oder direkt anrufen: 0151 47736042</a>
-      </div>
-    </div>
-  </section>
+      <a class="fin-tel" href="tel:+4915147736042">oder direkt anrufen: 0151 47736042</a>
+    </section>
+  </main>
 
-</Layout>
+</WkLayout>

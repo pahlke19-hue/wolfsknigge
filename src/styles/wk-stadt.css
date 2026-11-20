@@ -1,0 +1,42 @@
+/* WolfsKnigge Redesign D: Zusatz-CSS Stadtseiten (aus public/muster-b-stadt-kiel.html) */
+.city-hero .phero-img{object-position:50% 12%}
+.city-h1{font-weight:800;font-size:clamp(1.9rem,8.6vw,2.4rem);line-height:1.04;text-wrap:balance}
+.help{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.help span{flex-basis:100%;font-size:13px;font-weight:300;color:rgba(255,255,255,.5)}
+.help a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font:600 13px/1 var(--display);color:rgba(255,255,255,.88);text-decoration:none}
+.help a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.vid-sub{margin-top:12px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.6)}
+.prose{margin-top:24px}
+.blip.here i{background:var(--orange);box-shadow:0 0 0 6px rgba(249,115,22,.25)}
+.blip.here b{color:#fff;font-weight:800}
+.cities.three a:first-child{grid-column:1 / -1;aspect-ratio:16/9}
+.faq-more{font-size:14px}
+
+/* Links im Fließtext: orange, nicht unterstrichen */
+.sheet .sub a,.sheet .bio a,.sheet .fa a,.sheet .step-list h3 a,.sheet .sym-body a{color:var(--orange);text-decoration:none}
+.bio em{color:var(--orange);font-style:normal;font-weight:600}
+
+/* Landingpage-Variante: Starter-Paket und Formular */
+.ocard .ob li strong{color:#fff;font-weight:600}
+.ocard .btn{width:100%;margin-top:18px}
+.sp-note{margin-top:14px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.45)}
+.cform{margin-top:26px;display:grid;gap:18px}
+.cform .hidden{display:none}
+.cform label{display:block;margin-bottom:8px;font:600 13px/1.35 var(--text);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.cform input[type="text"],.cform input[type="tel"],.cform input[type="email"],.cform textarea{display:block;width:100%;min-height:48px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.24);color:#fff;font:400 16px/1.4 var(--text)}
+.cform textarea{min-height:132px;resize:vertical;line-height:1.55}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--orange)}
+.fdsgvo{display:flex;align-items:flex-start;gap:12px}
+.fdsgvo input{margin-top:4px;accent-color:var(--orange);flex:none}
+.fdsgvo label{font:400 13px/1.6 var(--text);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.62);margin:0}
+.fdsgvo a{color:var(--orange);text-decoration:none}
+
+@media (min-width:960px){
+  .city-h1{font-size:clamp(2.8rem,4.2vw,4rem)}
+  .first .help{grid-column:1;margin-top:0}
+  .vid-sub{grid-column:1}
+  .vid-sec .video{grid-row:1 / span 3}
+  .prose{max-width:70ch}
+  .cform{grid-template-columns:1fr 1fr}
+  .cform .ffull,.cform .fdsgvo,.cform .btn{grid-column:1 / -1}
+}

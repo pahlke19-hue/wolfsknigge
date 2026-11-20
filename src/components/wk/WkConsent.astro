@@ -1,0 +1,91 @@
+---
+// Wie CookieConsent.astro (gleiche IDs, gleiches Verhalten), nur ohne Tailwind im Stil von Redesign D.
+---
+
+<div id="cookie-consent" class="cc hidden" role="dialog" aria-live="polite" aria-label="Cookie-Hinweis">
+  <div class="cc-box">
+    <div class="cc-text">
+      <h2>Cookies &amp; Tracking</h2>
+      <p>Ich nutze Google Analytics, Google Ads, Meta-Pixel und Microsoft Clarity, um die Website zu verbessern und Werbung zu messen. Nur mit deiner Einwilligung, jederzeit widerrufbar. Mehr in der <a href="/dsgvo/">Datenschutzerklärung</a>.</p>
+    </div>
+    <div class="cc-btns">
+      <button id="cookie-decline" type="button" class="cc-no">Ablehnen</button>
+      <button id="cookie-accept" type="button" class="cc-yes">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = "wk-consent";
+  const GTM_ID = "GTM-NQ89PJT2";
+  const banner = document.getElementById("cookie-consent");
+  const w = window as any;
+
+  function gtag(...args: any[]) {
+    (w.dataLayer = w.dataLayer || []).push(arguments);
+  }
+
+  function loadGTM() {
+    if (w.__gtmLoaded) return;
+    w.__gtmLoaded = true;
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      const f = d.getElementsByTagName(s)[0];
+      const j = d.createElement(s) as HTMLScriptElement;
+      const dl = l != "dataLayer" ? "&l=" + l : "";
+      j.async = true;
+      j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+      f.parentNode!.insertBefore(j, f);
+    })(w, document, "script", "dataLayer", GTM_ID);
+  }
+
+  function grant() {
+    gtag("consent", "update", {
+      ad_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted",
+      analytics_storage: "granted",
+      functionality_storage: "granted",
+      personalization_storage: "granted",
+    });
+    w.__consentGranted = true;
+    loadGTM();
+  }
+
+  const show = () => banner?.classList.remove("hidden");
+  const hide = () => banner?.classList.add("hidden");
+
+  document.getElementById("cookie-accept")?.addEventListener("click", () => {
+    localStorage.setItem(KEY, "granted");
+    grant();
+    hide();
+  });
+
+  document.getElementById("cookie-decline")?.addEventListener("click", () => {
+    localStorage.setItem(KEY, "denied");
+    gtag("consent", "update", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      functionality_storage: "denied",
+      personalization_storage: "denied",
+    });
+    hide();
+    // Widerrufs-Fall: War vorher eingewilligt, stoppt erst ein Reload einwilligungspflichtige Tags wirklich
+    if (w.__consentGranted) location.reload();
+  });
+
+  // Widerruf / erneutes Öffnen (z.B. aus dem Footer)
+  w.openCookieSettings = show;
+
+  const saved = localStorage.getItem(KEY);
+  if (saved === "granted") grant();
+  else if (!saved) show();
+
+  // Advanced Consent Mode: GTM laedt immer. Ohne Einwilligung bleiben alle Consent-Typen "denied",
+  // Google-Tags senden dann nur cookielose Pings. Nicht-Google-Tags (Clarity, Meta) muessen in GTM
+  // per "Zusaetzliche Einwilligung erforderlich" an analytics_storage/ad_storage gebunden sein.
+  loadGTM();
+</script>

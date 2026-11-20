@@ -235,7 +235,7 @@ if (!breadcrumbItems && !noindex && path !== "/") {
     </script>
 
     <script is:inline>
-      // Herkunfts-Code fuer die Formulare (Feld "herkunft").
+      // Herkunfts-Code fuer die Formulare (Feld "herkunft") und die WhatsApp-Links.
       // Ohne Einwilligung nur aus URL und Referrer, gemerkt wird erst mit Einwilligung.
       (function () {
         try {
@@ -270,6 +270,19 @@ if (!breadcrumbItems && !noindex && path !== "/") {
 
           document.querySelectorAll('input[name="herkunft"]').forEach(function (el) {
             el.value = (el.value ? el.value + " | " : "") + "Code: " + code;
+          });
+
+          // Derselbe Code als zweite Zeile im vorgefuellten WhatsApp-Text, z. B. "Seite: Hundeschule Kiel, A (diese Zeile bitte nicht löschen)".
+          var seite = location.pathname.replace(/^\/|\/$/g, "").replace(/-/g, " ").replace(/(^|[\s\/])\S/g, function (c) { return c.toUpperCase(); }) || "Startseite";
+          var zeile = "\nSeite: " + seite + ", " + code + " (diese Zeile bitte nicht löschen)";
+          document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+            try {
+              var u = new URL(a.href);
+              var t = u.searchParams.get("text") || "Hallo René,";
+              var i = t.indexOf("\n");
+              t = i < 0 ? t + zeile : t.slice(0, i) + zeile + t.slice(i);
+              a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(t);
+            } catch (e) {}
           });
         } catch (e) {}
       })();

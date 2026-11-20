@@ -1,0 +1,117 @@
+/* WolfsKnigge Redesign D: Zusatz-CSS einfache Seiten (Kontakt, FAQ, Rechtstexte, Danke, 404) aus public/muster-e-*.html */
+.ptop{display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 20px 0}
+.ptop .logo img{height:44px;width:auto;filter:invert(1) brightness(2)}
+.pagehead{position:relative;overflow:hidden;background:var(--a1)}
+.pagehead::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 0%,rgba(249,115,22,.14),transparent 60%)}
+.pagehead > *{position:relative}
+.ph-in{padding:26px 20px 58px}
+.pavatar{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid rgba(249,115,22,.5);margin-bottom:20px}
+.pg-h{font:800 clamp(2.2rem,10vw,2.9rem)/1 var(--display);letter-spacing:-.04em;color:#fff;text-wrap:balance}
+.pg-h .grad{font-style:italic}
+.pg-p{margin-top:16px;font:300 1.08rem/1.6 var(--text);color:rgba(255,255,255,.72)}
+.pg-p strong{color:#fff;font-weight:600}
+.pg-p a{color:var(--orange);text-decoration:none;font-weight:600}
+.pg-cta{display:grid;gap:10px;margin-top:26px}
+.pg-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px;font-size:14.5px}
+.pg-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--orange);text-decoration:none;font-weight:600}
+.pg-links a + a{color:rgba(255,255,255,.7);font-weight:500}
+.pagehead .pill{margin-bottom:18px}
+
+/* Formular */
+.card{background:var(--a3);border:1px solid var(--line2);border-radius:24px;padding:24px 18px}
+.card h2{font-size:1.55rem}
+.card h3{font:700 1.2rem/1.25 var(--display);color:#fff}
+.form-card{position:relative;overflow:hidden;scroll-margin-top:24px}
+.form-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--orange),var(--orange-dark))}
+.form-card h2{margin-top:6px}
+.fld{margin-top:20px}
+.fld label{display:block;margin-bottom:8px;font:600 13px/1.35 var(--text);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.inp{display:block;width:100%;min-height:48px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.24);color:#fff;font:400 16px/1.4 var(--text);appearance:none;-webkit-appearance:none}
+.inp::placeholder{color:rgba(255,255,255,.4)}
+.inp:focus{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--orange)}
+textarea.inp{min-height:132px;resize:vertical;line-height:1.55}
+.fsplit{margin-top:6px;padding-top:2px;border-top:1px solid var(--line)}
+.fsplit .fld{margin-top:22px}
+.consent{margin-top:20px;font-size:13px;line-height:1.65;color:rgba(255,255,255,.62)}
+.consent a{color:var(--orange);text-decoration:none}
+.form-card .btn{width:100%;margin-top:22px}
+.form-note{margin-top:12px;text-align:center;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.58)}
+.hidden{display:none}
+.stub{margin-top:12px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.35)}
+
+/* So geht es weiter + Einsatzgebiet */
+.kinfo{display:grid;gap:14px;margin-top:14px}
+.msteps{display:grid;gap:18px;margin-top:20px}
+.msteps li{display:flex;gap:14px;align-items:flex-start}
+.msteps b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);font:700 14px/1 var(--display);color:var(--orange)}
+.msteps p{padding-top:4px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.72)}
+.gebiet h3{display:flex;align-items:center;gap:9px}
+.gebiet h3 svg{width:20px;height:20px;color:var(--orange)}
+.gebiet p{margin-top:12px;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.72)}
+.gebiet strong{color:#fff;font-weight:600}
+.orte{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.orte li{padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font:600 12.5px/1.2 var(--text);color:rgba(255,255,255,.75)}
+.gebiet .fn{font-size:12.5px;font-style:italic;color:rgba(255,255,255,.5)}
+#wa-vorlage{padding-bottom:0}
+
+/* FAQ */
+.wrap{max-width:860px;margin:0 auto}
+.stmt h2{font-size:clamp(1.9rem,8vw,2.4rem)}
+.cat-head{display:flex;align-items:center;gap:14px}
+.cat-head .tag{margin-bottom:8px}
+.cat-head .sym-ic{width:48px;height:48px;border-radius:14px}
+.cat-head .sym-ic svg{width:24px;height:24px}
+.faqs.cat-list{margin-top:26px}
+.lcards{display:grid;gap:12px;margin-top:30px}
+.lcard{display:block;padding:22px 20px;background:var(--a3);border:1px solid var(--line);border-radius:22px;text-decoration:none;color:#fff;transition:border-color .3s ease}
+.lcard:hover{border-color:rgba(249,115,22,.4)}
+.lcard .sym-ic{margin-bottom:14px}
+.lcard h3{font:800 1.25rem/1.15 var(--display);letter-spacing:-.02em}
+.lcard p{margin-top:8px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.7)}
+.fin{overflow:clip;text-align:left}
+.fin > *{position:relative}
+.fin > .halo{position:absolute}
+.fin h2{font-size:clamp(2.3rem,10vw,2.9rem);line-height:.98;letter-spacing:-.04em}
+.fin-cta{display:grid;gap:10px;margin-top:26px}
+.fin-tel{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--orange);text-decoration:none;font-weight:600;font-size:15px}
+
+/* Rechtstext */
+.doc{padding:44px 20px 72px}
+.legal-text{max-width:720px;margin:0 auto}
+.legal-text section + section{margin-top:40px}
+.legal-text h2{max-width:none;font:700 1.3rem/1.25 var(--display);letter-spacing:-.02em;color:#fff}
+.legal-text h3{margin-top:26px;font:600 1.05rem/1.3 var(--display);color:#fff}
+.legal-text p,.legal-text address{margin-top:12px;font:400 1rem/1.75 var(--text);font-style:normal;color:rgba(255,255,255,.76)}
+.legal-text a{color:var(--orange);text-decoration:none}
+/* Ergänzung für AGB/Datenschutz (Listen, Hervorhebungen) */
+.legal-text ul{margin-top:12px;padding-left:1.4em;list-style:disc;font:400 1rem/1.75 var(--text);color:rgba(255,255,255,.76)}
+.legal-text li::marker{color:var(--orange)}
+.legal-text strong{color:#fff;font-weight:600}
+
+
+@media (min-width:960px){
+  .ptop{display:none}
+  .ph-in{padding:150px var(--gut) 76px}
+  .ph-in > *{max-width:760px}
+  .pg-h{font-size:clamp(3.4rem,5.6vw,5.2rem)}
+  .pg-p{font-size:1.25rem}
+  .pg-cta{display:flex;gap:12px}
+  .pg-cta .btn{padding:0 28px}
+  .card{padding:36px 34px}
+  .form-card .btn{width:auto;min-width:320px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .kgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+  .kgrid .kform{grid-column:2;grid-row:1}
+  .kgrid .kinfo{grid-column:1;grid-row:1;margin-top:0}
+  #wa-vorlage .composer{max-width:640px}
+  .stmt{text-align:center}
+  .stmt h2,.stmt .sub{margin-inline:auto}
+  .stmt h2{font-size:clamp(2.4rem,4vw,3.6rem);max-width:24ch}
+  .proof-sec .proof{max-width:760px;margin:0 auto}
+  .lcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .fin h2{font-size:clamp(3rem,4.6vw,4.2rem);max-width:none}
+  .fin-cta{display:flex;gap:12px}
+  .fin-cta .btn{padding:0 28px}
+  .doc{padding:96px var(--gut) 120px}
+  .legal-text h2{font-size:1.5rem}
+}

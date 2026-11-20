@@ -1,6 +1,6 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import CityPage from "../components/CityPage.astro";
+import WkLayout from "../layouts/WkLayout.astro";
+import WkCityPage from "../components/wk/WkCityPage.astro";
 
 const features = [
   { bold: "Schnell bei dir in Eckernförde", text: "Kurze Anfahrt aus Bredenbek, ich bin flexibel bei dir vor Ort." },
@@ -34,7 +34,7 @@ const ortsFaq = [
 ];
 ---
 
-<Layout title="Hundeschule Eckernförde: Hundetrainer kommt zu dir" description="Leinenpöbeln, Angst oder kein Rückruf am Strand? René Pahlke trainiert mit dir in Eckernförde, Borby und am Noor. 5,0 Sterne, Kennenlernen kostenlos.">
+<WkLayout title="Hundeschule Eckernförde: Hundetrainer kommt zu dir" description="Leinenpöbeln, Angst oder kein Rückruf am Strand? René Pahlke trainiert mit dir in Eckernförde, Borby und am Noor. 5,0 Sterne, Kennenlernen kostenlos." preloadImage="/images/hundetraining_eckernförde.webp">
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -54,7 +54,7 @@ const ortsFaq = [
     },
     "areaServed": { "@type": "City", "name": "Eckernförde" }
   })} />
-  <CityPage
+  <WkCityPage
     city="Eckernförde"
     title="Hundeschule Eckernförde: mobiles Training für <span>Problemverhalten</span> & Alltag"
     heroSubtitle="Schluss mit Stress an der Promenade. Ich komme zu dir nach Eckernförde und wir lösen das Problem dort, wo es entsteht."
@@ -69,4 +69,4 @@ const ortsFaq = [
     anamneseText="Am Anfang steht die Bestandsaufnahme bei dir an der Küste. Daraus entsteht dein Trainingsplan für Eckernförde, Borby oder Altenhof."
     welpenText="Der beste Start für dich und deinen Welpen: Sozialisierung, Grunderziehung und Gewöhnung an das Stadt- und Strandleben."
   />
-</Layout>
+</WkLayout>

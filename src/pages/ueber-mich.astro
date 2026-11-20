@@ -1,10 +1,9 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import VideoIntro from "../components/VideoIntro.astro";
+import WkLayout from "../layouts/WkLayout.astro";
+import "../styles/wk-person.css";
 
 const skills = [
   { icon: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>', title: "1,5 Jahre Ausbildung", text: "Intensivausbildung bei der Kynologisch gGmbH. Wissenschaftlich fundiert und nicht bloß graue Theorie." },
-  { icon: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>', title: "§ 11 Sachkunde", text: "Sachkundeprüfung nach §11 Tierschutzgesetz, abgelegt beim Veterinäramt Rendsburg. Pflicht für seriöse Arbeit mit Hunden, keine Auszeichnung, sondern Grundvoraussetzung." },
   { icon: '<path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>', title: "Lerntheorie-Basis", text: "Ich arbeite mit allen vier Quadranten der Lerntheorie, immer passend zur Situation und ohne Dogma." },
   { icon: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>', title: "300+ Teams", text: "Über 300 erfolgreich begleitete Hunde-Mensch-Teams seit Gründung der Hundeschule." },
   { icon: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>', title: "Problemverhalten", text: "Leinenaggression, Angst, Jagd. Genau da fange ich an, wo viele andere schon aufgeben." },
@@ -44,590 +43,260 @@ const faq = [
   { q: "Wie kann ich dich am besten erreichen?", a: "Per WhatsApp, Telefon oder über das Kontaktformular. Antwort kommt innerhalb von 24 Stunden, meistens deutlich schneller." },
 ];
 
-const angebote = [
-  { icon: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>', title: "Einzelstunde", text: "1:1, mobil, dort wo's brennt.", href: "/einzelstunde/" },
-  { icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', title: "Grunderziehungsgruppe", text: "Kleine Gruppe, alltagsnah, max. 7 Teams.", href: "/grunderziehungsgruppe/" },
-  { icon: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', title: "Verhaltensanalyse", text: "Noch unsicher? Das erste Telefonat ist kostenlos.", href: "/anamnesegesprach/" },
+const praxisSchritte = [
+  { title: "Erst die Alternative", text: "Bevor ich irgendetwas begrenze, lernt dein Hund, was er stattdessen tun soll. Und das lohnt sich für ihn richtig." },
+  { title: "Dann eine klare Grenze", text: "Wenn es nötig ist: kurz, im richtigen Moment und so leise wie möglich. Ein Abbruchsignal, ein Schritt in den Weg. Kein Dauergemecker." },
+  { title: "Sofort zurück ins Lob", text: "Direkt danach rufe ich das bekannte Verhalten ab und belohne es. So versteht dein Hund nicht nur, was nicht geht, sondern was stattdessen klappt." },
 ];
+
+const angebote = [
+  { kat: "Einzelstunde", title: "Einzelstunde", text: "1:1, mobil, dort wo's brennt.", href: "/einzelstunde/", cls: "feat" },
+  { kat: "Gruppe", title: "Grunderziehungsgruppe", text: "Kleine Gruppe, alltagsnah, max. 7 Teams.", href: "/grunderziehungsgruppe/", cls: "" },
+  { kat: "Verhaltensanalyse", title: "Verhaltensanalyse", text: "Noch unsicher? Das erste Telefonat ist kostenlos.", href: "/anamnesegesprach/", cls: "pkg" },
+];
+
+const wordband = ["Fair", "Fundiert", "Individuell", "Mobil", "Gewaltfrei", "Wissenschaftlich", "Ehrlich", "Alltagsnah"];
+const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20";
 ---
 
-<Layout title="Über mich: René Pahlke – Gründer von WolfsKnigge" description="Wer steckt hinter WolfsKnigge? Erfahre mehr über mich als Hundetrainer, meine Ausbildung, meinen Weg und wie es zum Namen WolfsKnigge kam.">
+<WkLayout title="Über mich: René Pahlke – Gründer von WolfsKnigge" description="Wer steckt hinter WolfsKnigge? Erfahre mehr über mich als Hundetrainer, meine Ausbildung, meinen Weg und wie es zum Namen WolfsKnigge kam." preloadImage="/images/hundeschule_in_sehestedt.webp">
 
-  <!-- HERO -->
-  <section class="relative overflow-clip" style="min-height: 72svh; background: #000;">
-
-    <div class="absolute inset-0">
-      <img
-        src="/images/hundeschule_in_sehestedt.webp"
-        alt=""
-        aria-hidden="true"
-        id="hero-bg-img-ueber"
-        fetchpriority="high"
-        decoding="async"
-        class="w-full h-full object-cover"
-        style="object-position: center 30%; transform-origin: center; will-change: transform;"
-        width="1920" height="1280"
-      />
-    </div>
-
-    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-[rgba(10,10,11,0.65)] to-[rgba(10,10,11,0.15)]"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-[rgba(10,10,11,0.9)] via-[rgba(10,10,11,0.35)] to-transparent"></div>
-    <div class="absolute -top-[200px] right-[-100px] w-[600px] h-[600px] rounded-full pointer-events-none blob-float" style="background: radial-gradient(circle, rgba(249,115,22,.15), transparent 70%);"></div>
-
-    <div class="relative flex flex-col justify-end text-white" style="min-height: 72svh; padding-bottom: env(safe-area-inset-bottom, 0px);">
-      <div class="w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pb-20 pt-32 lg:pb-28">
-
-        <div class="hero-reveal inline-flex items-center gap-2.5 bg-white/8 backdrop-blur-md border border-white/12 text-white font-medium text-[13px] px-4 py-2 rounded-full mb-7">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full rounded-full bg-orange opacity-75 ping-slow"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-orange"></span>
-          </span>
-          Dein Trainer · Kiel · Rendsburg · Neumünster · Eckernförde
-        </div>
-
-        <h1 class="font-display font-extrabold tracking-[-0.04em] leading-[0.92] mb-7">
-          <span class="hero-reveal hero-reveal-d1 block text-[clamp(3rem,9vw,7.5rem)] text-white">Hi, ich bin</span>
-          <span class="hero-reveal hero-reveal-d2 block text-[clamp(3rem,9vw,7.5rem)] text-gradient-orange italic">René.</span>
-        </h1>
-
-        <p class="hero-reveal hero-reveal-d3 text-[clamp(1rem,2vw,1.25rem)] text-white/60 mb-9 leading-relaxed max-w-[540px] font-light">
-          Hundetrainer für Kiel, Rendsburg, Neumünster & Eckernförde.
-          <span class="text-white font-medium">Spezialisiert auf Problemverhalten. Fair und fundiert, immer ohne Gewalt.</span>
-        </p>
-
-        <div class="hero-reveal hero-reveal-d3 flex flex-wrap gap-2 mb-9">
-          <span class="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/85 bg-white/5 border border-white/10 rounded-full px-3.5 py-2">
-            <svg class="w-3.5 h-3.5 text-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
-            Spezialist für Problemverhalten
-          </span>
-          <span class="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/85 bg-white/5 border border-white/10 rounded-full px-3.5 py-2">
-            <svg class="w-3.5 h-3.5 text-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.44 60.44 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg>
-            Alle 4 Quadranten der Lerntheorie
-          </span>
-        </div>
-
-        <div class="hero-reveal hero-reveal-d4 flex flex-col sm:flex-row gap-3.5 mb-12">
-          <a href="https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20%0AZeit%20f%C3%BCr%20Anruf/Termin%3A%20" target="_blank" rel="noopener noreferrer" class="lg:hidden inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-display font-semibold px-8 py-4 text-[15px] transition-all active:scale-95">
-            <svg class="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.845L.057 23.428a.5.5 0 0 0 .614.614l5.638-1.47A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.003-1.376l-.36-.214-3.724.97.993-3.63-.234-.374A9.797 9.797 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/>
-            </svg>
-            Per WhatsApp schreiben
-          </a>
-          <a href="/kontakt/#formular" class="shine group inline-flex items-center justify-center gap-2.5 rounded-full bg-orange text-white font-display font-semibold px-8 py-4 text-[15px] transition-all shadow-[0_0_60px_rgba(249,115,22,0.35)] active:scale-95 sm:hover:scale-[1.03] sm:hover:bg-orange-dark">
-            <span class="lg:hidden">Rückruf anfordern</span><span class="hidden lg:inline">Kennenlerngespräch</span>
-            <svg class="w-[18px] h-[18px] sm:group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-          <a href="#geschichte" class="hidden lg:inline-flex items-center justify-center gap-2 rounded-full bg-white/6 backdrop-blur border border-white/15 text-white font-display font-semibold px-8 py-4 text-[15px] transition-all sm:hover:bg-white/12">
-            Meine Geschichte
-          </a>
-        </div>
-
-        <div class="hero-reveal hero-reveal-d5 flex items-center gap-4 sm:gap-8 pt-7 border-t border-white/8">
-          <a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" class="group/google" aria-label="Google-Bewertungen von WolfsKnigge ansehen">
-            <div class="flex items-center gap-2 mb-0.5">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-              </svg>
-              <span class="text-gradient-orange font-display font-extrabold text-2xl leading-none hero-counter" data-target="5" data-decimal="1" data-suffix="">5,0</span>
-              <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            </div>
-            <div class="text-[11px] text-white/55 uppercase tracking-[0.12em] font-medium group-hover/google:text-white/70 transition-colors">15 Bewertungen ↗</div>
-          </a>
-          <div class="w-px h-9 bg-white/10"></div>
-          <div>
-            <div class="font-display font-extrabold text-2xl text-white leading-none mb-0.5">
-              <span class="hero-counter" data-target="300" data-suffix="+">300+</span>
-            </div>
-            <div class="text-[11px] text-white/55 uppercase tracking-[0.12em] font-medium">Teams</div>
-          </div>
-          <div class="w-px h-9 bg-white/10"></div>
-          <div>
-            <div class="font-display font-extrabold text-2xl text-white leading-none mb-0.5">&lt; 24<span class="text-orange">h</span></div>
-            <div class="text-[11px] text-white/55 uppercase tracking-[0.12em] font-medium">Antwort</div>
-          </div>
-        </div>
-
+  <section class="phero" id="start">
+    <img class="phero-img" src="/images/hundeschule_in_sehestedt.webp" alt="René Pahlke sitzt mit einem Welpen am Wasser" width="900" height="1600" style="object-position:50% 12%" fetchpriority="high">
+    <div class="phero-shade" aria-hidden="true"></div>
+    <header class="top">
+      <a class="logo" href="/" aria-label="WolfsKnigge Startseite"><img src="/images/logo.svg" alt="WolfsKnigge Hundetraining" width="58" height="44"></a>
+    </header>
+    <div class="phero-copy">
+      <p class="pill"><i aria-hidden="true"></i>Dein Trainer · Kiel · Rendsburg · Neumünster · Eckernförde</p>
+      <h1 class="ph-h">
+        <span class="b">Hi, ich bin</span>
+        <span class="b grad">René.</span>
+      </h1>
+      <div class="ph-cta">
+        <a class="btn btn-wa" href={WA} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Per WhatsApp schreiben</a>
+        <a class="btn btn-orange" href="/kontakt/#formular">Rückruf anfordern</a>
       </div>
     </div>
   </section>
 
-  <script>
-    (() => {
-      const els = document.querySelectorAll<HTMLElement>('.hero-reveal');
-      els.forEach((el) => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(28px)';
-      });
-      const animate = () => {
-        els.forEach((el) => {
-          el.style.transition = 'opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1)';
-          el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
-        });
-      };
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(animate)));
-      } else {
-        requestAnimationFrame(() => requestAnimationFrame(animate));
-      }
+  <main class="sheet" id="inhalt">
+    <span class="grab" aria-hidden="true"></span>
 
-      const counters = document.querySelectorAll<HTMLElement>('.hero-counter');
-      // Echte Werte stehen statisch im HTML; für JS-Nutzer auf 0 zurücksetzen, dann hochzählen
-      counters.forEach((el) => {
-        const suffix = el.dataset.suffix ?? '';
-        const decimals = parseInt(el.dataset.decimal || '0', 10);
-        el.textContent = (0).toFixed(decimals).replace('.', ',') + suffix;
-      });
-      const runCounter = (el: HTMLElement) => {
-        const target = parseFloat(el.dataset.target || '0');
-        const suffix = el.dataset.suffix ?? '';
-        const decimals = parseInt(el.dataset.decimal || '0', 10);
-        const duration = 1400;
-        const startTime = performance.now();
-        const tick = (now: number) => {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const current = eased * target;
-          el.textContent = current.toFixed(decimals).replace('.', ',') + suffix;
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      };
-      setTimeout(() => counters.forEach(runCounter), 750);
-      const heroBg = document.getElementById('hero-bg-img-ueber') as HTMLImageElement | null;
-      if (heroBg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        const onScroll = () => {
-          const scrollY = window.scrollY;
-          const heroEl = heroBg.closest('section');
-          if (!heroEl) return;
-          if (scrollY > heroEl.offsetHeight) return;
-          const p = scrollY / heroEl.offsetHeight;
-          heroBg.style.transform = `scale(1.12) translateY(${p * 100}px)`;
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-      }
-    })();
-  </script>
+    <section class="sec first" id="hallo">
+      <p class="lead" data-rv>Hundetrainer für Kiel, Rendsburg, Neumünster &amp; Eckernförde. <strong>Spezialisiert auf Problemverhalten. Fair und fundiert, immer ohne Gewalt.</strong></p>
+      <ul class="proof" data-stagger>
+        <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><span class="grad">5,0</span><span style="color:#facc15">★</span></b>15 Bewertungen ↗</a></li>
+        <li data-rv><b>300+</b>Teams</li>
+        <li data-rv><b>&lt; 24<span style="color:var(--orange)">h</span></b>Antwort</li>
+      </ul>
+      <a class="more" href="#geschichte" data-rv>Meine Geschichte →</a>
+    </section>
 
-  <!-- BIG STATEMENT -->
-  <section class="relative py-32 md:py-48 bg-anthrazit overflow-hidden noise">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,.08), transparent 60%);"></div>
-    <div class="relative max-w-[900px] mx-auto px-5 sm:px-6 lg:px-8 text-center">
-      <span class="reveal inline-block text-orange font-semibold uppercase text-[13px] tracking-[0.3em] mb-5">Mein Antrieb</span>
-      <h2 class="reveal reveal-delay-1 text-3xl md:text-[clamp(2rem,6vw,4.5rem)] font-display font-extrabold text-white leading-[1.05] tracking-tight mb-6">
-        Ich war selbst mal
-        <span class="block text-gradient-orange mt-2">am Verzweifeln.</span>
-      </h2>
-      <p class="reveal reveal-delay-2 text-[clamp(1rem,2vw,1.35rem)] text-white/50 max-w-[700px] mx-auto leading-relaxed font-light">
-        Ich war selbst mal komplett überfordert mit meinem Hund. Genau deshalb verstehe ich, was du gerade durchmachst. Und genau deshalb verurteile ich hier niemanden.
-      </p>
-    </div>
-  </section>
-
-  <VideoIntro
-    heading='Das hier bin ich. <span class="text-gradient-orange">In anderthalb Minuten.</span>'
-    sub="Warum ich zu dir nach Hause komme statt auf den Hundeplatz und warum bei mir kein Hund nach Schema F trainiert wird."
-  />
-
-  <!-- SOCIAL PROOF MARQUEE -->
-  <section class="relative bg-anthrazit-2 border-y border-white/4 py-10 overflow-hidden">
-    <div class="text-center mb-6">
-      <a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:opacity-80 transition-opacity" aria-label="Google-Bewertungen von WolfsKnigge ansehen">
-        <div class="flex gap-[3px]">
-          {[1,2,3,4,5].map(() => (
-            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-          ))}
+    <!-- RENÉ ALS PROFIL (Mein Antrieb) -->
+    <section class="sec bg-2 prof-sec" id="rene">
+      <figure class="cover"><img src="/images/hundeplatz_kiel.webp" alt="Hundetrainer René Pahlke sitzt entspannt zwischen mehreren Hunden auf einer Wiese" width="900" height="1200" loading="lazy" data-rv="z"></figure>
+      <div class="prof">
+        <img class="prof-ava" src="/images/rene_mit_tierschutzhund.webp" alt="René Pahlke mit Hund" width="88" height="88" loading="lazy" data-rv="pop">
+        <span class="tag" style="margin-top:16px">Mein Antrieb</span>
+        <h2 class="lit" aria-label="Ich war selbst mal am Verzweifeln."><span data-words aria-hidden="true">Ich war selbst mal</span> <span data-words class="hot" aria-hidden="true">am Verzweifeln.</span></h2>
+        <p class="handle" data-rv>René Pahlke, Hundetrainer, mobil rund um Bredenbek</p>
+        <div class="bio" data-rv>
+          <p>Ich war selbst mal komplett überfordert mit meinem Hund. Genau deshalb verstehe ich, was du gerade durchmachst. Und genau deshalb verurteile ich hier niemanden.</p>
         </div>
-        <span class="text-white font-semibold text-sm">5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams <span class="text-white/55">↗</span></span>
-      </a>
-    </div>
-    <div class="relative">
-      <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-anthrazit-2 to-transparent z-10 pointer-events-none"></div>
-      <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-anthrazit-2 to-transparent z-10 pointer-events-none"></div>
-      <div class="flex gap-3 animate-marquee whitespace-nowrap">
-        {[...testimonials, ...testimonials].map((t) => (
-          <div class="inline-flex items-start gap-3 bg-white/4 border border-white/6 rounded-2xl px-5 py-4 min-w-[300px] max-w-[300px] flex-shrink-0">
-            <div class="flex-shrink-0 w-9 h-9 rounded-full bg-orange/15 border border-orange/25 flex items-center justify-center text-orange font-display font-bold text-sm">
-              {t.name.charAt(0)}
-            </div>
-            <div>
-              <div class="flex items-center gap-2 mb-1.5">
-                <div class="flex gap-0.5">
-                  {[1,2,3,4,5].map(() => (
-                    <svg class="w-2.5 h-2.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                  ))}
-                </div>
-                <span class="text-white text-xs font-semibold">{t.name}</span>
-              </div>
-              <p class="text-white/55 text-[13px] leading-snug whitespace-normal">{t.text}</p>
-            </div>
-          </div>
+        <div class="creds" data-stagger>
+          <span class="cred" data-rv="l"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>Spezialist für Problemverhalten</span>
+          <span class="cred" data-rv="l"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.15 12 6l7.74 4.15L12 14.3 4.26 10.15ZM6.5 11.5V16c0 1 2.5 2.5 5.5 2.5s5.5-1.5 5.5-2.5v-4.5"/></svg>Alle 4 Quadranten der Lerntheorie</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="sec bg-1 vid-sec" id="vorstellung">
+      <span class="tag">Lerne mich kennen</span>
+      <h2 class="lit vid-h" aria-label="Das hier bin ich. In anderthalb Minuten."><span data-words aria-hidden="true">Das hier bin ich.</span> <span data-words class="hot" aria-hidden="true">In anderthalb Minuten.</span></h2>
+      <p class="sub" data-rv>Warum ich zu dir nach Hause komme statt auf den Hundeplatz und warum bei mir kein Hund nach Schema F trainiert wird.</p>
+      <figure class="video" data-rv="z">
+        <video controls playsinline preload="none" poster="/images/rene-video-poster.webp" width="1280" height="720">
+          <source src="/videos/rene-vorstellung.mp4" type="video/mp4">
+          <track kind="captions" src="/videos/rene-vorstellung.de.vtt" srclang="de" label="Deutsch" default>
+        </video>
+      </figure>
+      <div class="vid-after" data-rv>
+        <p class="small">René Pahlke, mobiler Hundetrainer aus Bredenbek. Unterwegs in Kiel, Rendsburg, Eckernförde und Neumünster.</p>
+        <a class="more" href="/kontakt/">Kostenloses Kennenlernen →</a>
+      </div>
+    </section>
+
+    <!-- STIMMEN IM CHAT-STIL -->
+    <section class="sec bg-2" id="stimmen">
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <ul class="chat">
+        {testimonials.map((t) => (
+          <li class="msg"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><blockquote>„{t.text}“</blockquote><cite>{t.name} <span aria-hidden="true">★★★★★</span></cite></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- LEHRMEISTER ELIX & SUKA -->
+    <section class="sec bg-1" id="geschichte">
+      <span class="tag">Meine größten Lehrmeister</span>
+      <h2 class="lit" aria-label="Zwei Hunde, von denen ich unendlich viel gelernt habe."><span data-words aria-hidden="true">Zwei Hunde, von denen ich</span> <span data-words class="hot" aria-hidden="true">unendlich viel</span> <span data-words aria-hidden="true">gelernt habe.</span></h2>
+      <p class="sub" data-rv>Keine Bücher haben mich so viel gelehrt wie diese zwei. Sie sind der Grund, warum ich heute tue, was ich tue.</p>
+      <div class="stack two flow" data-stagger>
+        <article class="ocard feat" style="--k:0" data-rv="l">
+          <figure><img class="ptop" src="/images/elix_mit_maulkorb.webp" alt="Elix, Deutscher Schäferhund mit Maulkorb" width="800" height="600" loading="lazy"><span class="otag">Lehrmeister #01</span></figure>
+          <div class="ob"><span class="ok-k">Deutscher Schäferhund · Sommer 2021</span><h3>Elix</h3>
+            <p>Als Elix in mein Leben trat, hatte er bereits eine Odyssee hinter sich. In seinen ersten zwei Lebensjahren hatte er <strong>drei Vorbesitzer</strong> und war in einem schlechten körperlichen Zustand. Dazu kam einiges an Baustellen: <strong>schwere Leinenaggression</strong>, ein Schnappen nach allem, was sich schnell bewegte. Ging meine Frau auch nur an seinem Liegeplatz vorbei, schnappte er nach ihr.</p>
+            <p>Ich hatte damals wenig Erfahrung und war, ehrlich gesagt, <strong>völlig überfordert</strong>. Durch ihn musste ich lernen, echte Führung zu übernehmen, ohne dabei unfair zu werden.</p>
+            <span class="go">Der Überforderer</span></div>
+        </article>
+        <article class="ocard pkg" style="--k:1" data-rv="l">
+          <figure><img class="ptop" src="/images/suka_am_strand-1200.webp" alt="Suka, Malinois am Strand" width="800" height="600" loading="lazy"><span class="otag">Lehrmeisterin #02</span></figure>
+          <div class="ob"><span class="ok-k">Malinois-Hündin · Ehemaliger Polizeianwärter</span><h3>Suka</h3>
+            <p>Suka kam mit knapp 1,5 Jahren zu mir, nachdem sie ca. 4–5 Monate eine <strong>polizeiliche Grundausbildung</strong> durchlaufen hatte, aber aus gesundheitlichen Gründen ausgemustert wurde.</p>
+            <p>Sie brachte den „Arbeitsmodus" in den Alltag und stellte mich vor ganz neue Herausforderungen. <strong>Ruhe zu lernen</strong>, wenn man eigentlich für Action gezüchtet wurde, ist ein harter Weg.</p>
+            <span class="go">Die Spezialistin</span></div>
+        </article>
+      </div>
+      <blockquote class="quote" data-rv="z">
+        <p class="lit" aria-label={'"Meine Hunde haben mir beigebracht, erst zu denken und dann zu handeln. Einen Plan zu haben, bevor ich loslege. Ruhe auszustrahlen, auch wenn in mir gerade alles andere als ruhig ist. Konsequent zu bleiben und meinen eigenen Frust dabei hintenanzustellen."'}><span data-words aria-hidden="true">"Meine Hunde haben mir beigebracht,</span> <span data-words class="hot" aria-hidden="true">erst zu denken und dann zu handeln.</span> <span data-words aria-hidden="true">Einen Plan zu haben, bevor ich loslege. Ruhe auszustrahlen, auch wenn in mir gerade alles andere als ruhig ist. Konsequent zu bleiben und meinen eigenen Frust dabei hintenanzustellen."</span></p>
+        <cite>René Pahlke</cite>
+      </blockquote>
+    </section>
+
+    <!-- PRAXISERFAHRUNG -->
+    <section class="sec bg-2" id="praxis">
+      <div class="fw-text" data-stagger>
+        <span class="tag">Praxiserfahrung</span>
+        <h2 class="lit" aria-label="Mich schockt so schnell nichts mehr."><span data-words aria-hidden="true">Mich schockt so schnell</span> <span data-words class="hot" aria-hidden="true">nichts mehr.</span></h2>
+        <p class="sub" data-rv="l">Jahrelange Arbeit in einer renommierten <strong>Hundeschule &amp; Pension</strong> sowie Einsätze <strong>im Auftrag von Tierheimen</strong> haben mich geprägt.</p>
+        <p class="sub" data-rv="l">Ich habe Besitzer begleitet, die durch <strong>Beißvorfälle</strong> völlig überfordert waren. Ich habe Hunde gesehen, die aufgegeben wurden. Und welche, die noch eine Chance bekommen haben.</p>
+        <p class="sub" data-rv="l">Diese Erfahrung macht den Unterschied. Kein Wissen nur aus dem Lehrbuch, sondern <strong style="color:var(--orange)">echte Praxis</strong> mit echten Hunden.</p>
+      </div>
+      <figure class="fw-img" data-rv="r"><img src="/images/rene_mit_tierschutzhund.webp" alt="René Pahlke mit einem Tierschutzhund" width="600" height="800" loading="lazy" style="aspect-ratio:4/5"></figure>
+    </section>
+
+    <div class="wordband" aria-hidden="true"><div class="wb-track">{[...wordband, ...wordband].map((w) => <span>{w}</span>)}</div></div>
+
+    <!-- AUSBILDUNG -->
+    <section class="sec bg-1" id="qualifikation">
+      <span class="tag">Qualifikation &amp; Philosophie</span>
+      <h2 class="lit" aria-label="Fair, fundiert & individuell."><span data-words aria-hidden="true">Fair, fundiert</span><br><span data-words class="hot" aria-hidden="true">&amp; individuell.</span></h2>
+      <p class="sub" data-rv>Hundetraining ist kein geschützter Begriff. Qualität aber schon. Meine Arbeit basiert auf einer 1,5-jährigen Intensivausbildung und ständiger Weiterentwicklung.</p>
+      <div class="syms" data-stagger>
+        {skills.map((s) => (
+          <details class="sym" name="skill" data-rv="l"><summary><span class="sym-ic"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon}></svg></span><span class="sym-t">{s.title}</span><span class="sym-x"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="sym-body"><p>{s.text}</p></div></details>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- LEHRMEISTER ELIX & SUKA -->
-  <section id="geschichte" class="relative py-24 md:py-32 bg-anthrazit-2 text-white overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(249,115,22,0.10),transparent_60%)]"></div>
-    <div class="absolute top-0 right-1/4 w-96 h-96 bg-orange/8 rounded-full blur-3xl blob-float"></div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="reveal inline-block text-orange font-semibold uppercase text-sm tracking-[0.3em] mb-4">Meine größten Lehrmeister</span>
-        <h2 class="reveal reveal-delay-1 text-4xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.05] mb-6">
-          Zwei Hunde, von denen ich <span class="text-gradient-orange">unendlich viel</span> gelernt habe.
-        </h2>
-        <p class="reveal reveal-delay-2 text-lg text-white/50 font-light">
-          Keine Bücher haben mich so viel gelehrt wie diese zwei. Sie sind der Grund, warum ich heute tue, was ich tue.
-        </p>
+      <div class="pillars two" data-stagger>
+        <article class="pillar" data-rv><span class="ok-k">Ausbildung</span><h3>1,5 Jahre · Kynologisch gGmbH</h3><p>Wissenschaftlich fundierte Theorie kombiniert mit intensiver Praxis bei renommierten Dozenten:</p>
+          <ul class="checks" data-stagger>{dozenten.map((d) => <li data-rv="l"><svg aria-hidden="true"><use href="#i-check"/></svg>{d}</li>)}</ul></article>
+        <article class="pillar" data-rv><span class="ok-k">Stillstand ist Rückschritt</span><h3>Weiterbildungen seit 2025</h3><p>Ich ruhe mich nicht auf meiner Ausbildung aus:</p>
+          <ul class="wbl" data-stagger>{weiterbildung.map((w) => <li data-rv="l"><time>{w.datum}</time><div><b>{w.titel}</b><span>{w.art}</span></div></li>)}</ul></article>
       </div>
+    </section>
 
-      <div class="grid md:grid-cols-2 gap-6 md:gap-8">
-        <!-- Elix -->
-        <div class="reveal group relative bg-anthrazit-3 rounded-3xl overflow-hidden border border-white/5 hover:border-orange/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange/10">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange to-orange-dark opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <img
-            src="/images/elix_mit_maulkorb.webp"
-            alt="Elix, Deutscher Schäferhund mit Maulkorb"
-            class="w-full object-cover rounded-t-3xl"
-            style="aspect-ratio: 4/3;"
-            loading="lazy"
-            width="800" height="600"
-          />
-          <div class="p-8 md:p-10">
-            <div class="flex items-start justify-between mb-6">
-              <div>
-                <div class="text-xs uppercase tracking-[0.3em] text-orange font-semibold mb-2">Lehrmeister #01</div>
-                <h3 class="font-display font-extrabold text-3xl md:text-4xl text-white">Elix</h3>
-                <p class="text-white/55 mt-1">Deutscher Schäferhund · Sommer 2021</p>
-              </div>
-              <div class="text-7xl md:text-8xl font-display font-extrabold text-white/5 select-none leading-none -mt-2">01</div>
-            </div>
-            <div class="space-y-4 text-white/60 leading-relaxed">
-              <p>Als Elix in mein Leben trat, hatte er bereits eine Odyssee hinter sich. In seinen ersten zwei Lebensjahren hatte er <strong class="text-white">drei Vorbesitzer</strong> und war in einem schlechten körperlichen Zustand. Dazu kam einiges an Baustellen: <strong class="text-white">schwere Leinenaggression</strong>, ein Schnappen nach allem, was sich schnell bewegte. Ging meine Frau auch nur an seinem Liegeplatz vorbei, schnappte er nach ihr.</p>
-              <p>Ich hatte damals wenig Erfahrung und war, ehrlich gesagt, <strong class="text-orange">völlig überfordert</strong>. Durch ihn musste ich lernen, echte Führung zu übernehmen, ohne dabei unfair zu werden.</p>
-            </div>
-            <div class="mt-6 inline-flex items-center gap-2 text-orange text-sm font-semibold">
-              <span class="w-5 h-px bg-orange"></span>
-              Der Überforderer
-            </div>
-          </div>
-        </div>
-
-        <!-- Suka -->
-        <div class="reveal reveal-delay-1 group relative bg-anthrazit-3 rounded-3xl overflow-hidden border border-white/5 hover:border-tuerkis/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-tuerkis/10">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-tuerkis to-tuerkis-dark opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <img
-            src="/images/suka_am_strand-1200.webp"
-            alt="Suka, Malinois am Strand"
-            class="w-full object-cover rounded-t-3xl"
-            style="aspect-ratio: 4/3;"
-            loading="lazy"
-            width="800" height="600"
-          />
-          <div class="p-8 md:p-10">
-            <div class="flex items-start justify-between mb-6">
-              <div>
-                <div class="text-xs uppercase tracking-[0.3em] text-tuerkis font-semibold mb-2">Lehrmeisterin #02</div>
-                <h3 class="font-display font-extrabold text-3xl md:text-4xl text-white">Suka</h3>
-                <p class="text-white/55 mt-1">Malinois-Hündin · Ehemaliger Polizeianwärter</p>
-              </div>
-              <div class="text-7xl md:text-8xl font-display font-extrabold text-white/5 select-none leading-none -mt-2">02</div>
-            </div>
-            <div class="space-y-4 text-white/60 leading-relaxed">
-              <p>Suka kam mit knapp 1,5 Jahren zu mir, nachdem sie ca. 4–5 Monate eine <strong class="text-white">polizeiliche Grundausbildung</strong> durchlaufen hatte, aber aus gesundheitlichen Gründen ausgemustert wurde.</p>
-              <p>Sie brachte den „Arbeitsmodus" in den Alltag und stellte mich vor ganz neue Herausforderungen. <strong class="text-tuerkis">Ruhe zu lernen</strong>, wenn man eigentlich für Action gezüchtet wurde, ist ein harter Weg.</p>
-            </div>
-            <div class="mt-6 inline-flex items-center gap-2 text-tuerkis text-sm font-semibold">
-              <span class="w-5 h-px bg-tuerkis"></span>
-              Die Spezialistin
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quote -->
-      <div class="reveal mt-12 max-w-3xl mx-auto text-center">
-        <blockquote class="text-2xl md:text-3xl font-display font-bold text-white/80 leading-[1.3]">
-          "Meine Hunde haben mir beigebracht, <span class="text-gradient-orange">erst zu denken und dann zu handeln</span>. Einen Plan zu haben, bevor ich loslege. Ruhe auszustrahlen, auch wenn in mir gerade alles andere als ruhig ist. Konsequent zu bleiben und meinen eigenen Frust dabei hintenanzustellen."
-        </blockquote>
-        <cite class="not-italic text-white/30 mt-4 inline-block text-sm uppercase tracking-wider">- René Pahlke</cite>
-      </div>
-    </div>
-  </section>
-
-  <!-- ERFAHRUNG MIT PROBLEMHUNDEN -->
-  <section class="py-24 md:py-32 bg-anthrazit overflow-hidden">
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-      <div>
-        <span class="reveal inline-block text-orange font-semibold uppercase text-sm tracking-[0.3em] mb-4">Praxiserfahrung</span>
-        <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-display font-extrabold text-white tracking-tight leading-[1.05] mb-8">
-          Mich schockt so schnell
-          <span class="block text-gradient-orange">nichts mehr.</span>
-        </h2>
-        <div class="space-y-5 text-white/60 leading-relaxed text-lg reveal reveal-delay-2">
-          <p>Jahrelange Arbeit in einer renommierten <strong class="text-white">Hundeschule & Pension</strong> sowie Einsätze <strong class="text-white">im Auftrag von Tierheimen</strong> haben mich geprägt.</p>
-          <p>Ich habe Besitzer begleitet, die durch <strong class="text-white">Beißvorfälle</strong> völlig überfordert waren. Ich habe Hunde gesehen, die aufgegeben wurden. Und welche, die noch eine Chance bekommen haben.</p>
-          <p>Diese Erfahrung macht den Unterschied. Kein Wissen nur aus dem Lehrbuch, sondern <em class="text-orange not-italic font-semibold">echte Praxis</em> mit echten Hunden.</p>
-        </div>
-      </div>
-      <div class="reveal-scale relative group overflow-hidden rounded-3xl border border-white/8 shadow-2xl">
-        <div class="absolute -inset-4 bg-gradient-to-br from-orange/15 to-transparent rounded-3xl blur-2xl pointer-events-none"></div>
-        <img
-          src="/images/rene_mit_tierschutzhund.webp"
-          alt="René Pahlke mit einem Tierschutzhund"
-          class="relative rounded-3xl w-full object-cover group-hover:scale-105 transition-transform duration-700"
-          style="aspect-ratio: 4/5; object-fit: cover;"
-          width="600" height="750"
-          loading="lazy"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- MARQUEE STRIP -->
-  <div class="bg-orange py-4 overflow-hidden">
-    <div class="flex animate-marquee whitespace-nowrap gap-0">
-      {["Fair", "Fundiert", "Individuell", "Mobil", "Gewaltfrei", "Wissenschaftlich", "Ehrlich", "Alltagsnah", "Fair", "Fundiert", "Individuell", "Mobil", "Gewaltfrei", "Wissenschaftlich", "Ehrlich", "Alltagsnah"].map((word) => (
-        <span class="inline-block font-display font-extrabold text-white uppercase tracking-widest text-lg px-8">
-          {word} <span class="text-white/55 mx-4">·</span>
-        </span>
-      ))}
-    </div>
-  </div>
-
-  <!-- AUSBILDUNG & QUALIFIKATION -->
-  <section class="py-24 md:py-32 bg-anthrazit-2">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-16">
-        <span class="reveal inline-block text-orange font-semibold uppercase text-sm tracking-[0.3em] mb-4">Qualifikation & Philosophie</span>
-        <h2 class="reveal reveal-delay-1 text-4xl md:text-6xl font-display font-extrabold text-white tracking-tight leading-[1.05]">
-          Fair, fundiert <br/>
-          <span class="text-gradient-orange">& individuell.</span>
-        </h2>
-        <p class="reveal reveal-delay-2 text-lg text-white/50 mt-6 font-light">Hundetraining ist kein geschützter Begriff. Qualität aber schon. Meine Arbeit basiert auf einer 1,5-jährigen Intensivausbildung und ständiger Weiterentwicklung.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {skills.map((s, i) => (
-          <div class={`reveal reveal-delay-${(i % 4) + 1} group relative bg-anthrazit-3 rounded-3xl p-8 border border-white/4 hover:border-orange/20 hover:-translate-y-1 transition-all duration-500 overflow-hidden`}>
-            <div class="absolute -top-10 -right-10 w-32 h-32 bg-orange/0 rounded-full group-hover:bg-orange/8 transition-colors blur-2xl"></div>
-            <div class="relative">
-              <svg class="w-11 h-11 mb-6 text-orange inline-block transform group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon}></svg>
-              <h3 class="font-display font-bold text-2xl text-white mb-3 group-hover:text-orange transition-colors">{s.title}</h3>
-              <p class="text-white/50 leading-relaxed">{s.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div class="mt-10 grid md:grid-cols-2 gap-6">
-        <div class="reveal bg-anthrazit-3 rounded-3xl p-8 md:p-10 border-l-4 border-orange">
-          <div class="text-xs uppercase tracking-[0.3em] text-orange font-semibold mb-3">Ausbildung</div>
-          <h3 class="font-display font-bold text-2xl text-white mb-4">1,5 Jahre · Kynologisch gGmbH</h3>
-          <p class="text-white/50 mb-4">Wissenschaftlich fundierte Theorie kombiniert mit intensiver Praxis bei renommierten Dozenten:</p>
-          <ul class="space-y-2">
-            {dozenten.map((d) => (
-              <li class="flex items-center gap-3 text-white/70">
-                <svg class="w-4 h-4 text-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                {d}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="reveal reveal-delay-1 bg-anthrazit-3 rounded-3xl p-8 md:p-10 border-l-4 border-tuerkis">
-          <div class="text-xs uppercase tracking-[0.3em] text-tuerkis font-semibold mb-3">Stillstand ist Rückschritt</div>
-          <h3 class="font-display font-bold text-2xl text-white mb-4">Weiterbildungen seit 2025</h3>
-          <p class="text-white/50 mb-4">Ich ruhe mich nicht auf meiner Ausbildung aus:</p>
-          <div class="space-y-3">
-            {weiterbildung.map((w) => (
-              <div class="flex items-start gap-4 p-3 bg-anthrazit-4 rounded-xl">
-                <div class="text-xs font-semibold text-white/55 uppercase tracking-wider whitespace-nowrap mt-0.5">{w.datum}</div>
-                <div>
-                  <div class="font-semibold text-white text-sm">{w.titel}</div>
-                  <div class="text-xs text-white/55">{w.art}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PHILOSOPHIE -->
-  <section class="relative py-24 md:py-32 bg-anthrazit overflow-hidden">
-    <div class="absolute -right-40 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange/5 rounded-full blur-3xl"></div>
-    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="reveal inline-block text-orange font-semibold uppercase text-sm tracking-[0.3em] mb-6">Mein Ansatz</span>
-      <h2 class="reveal reveal-delay-1 text-4xl md:text-6xl lg:text-7xl font-display font-extrabold text-white leading-[1.05] tracking-tight mb-10">
-        Alle Möglichkeiten nutzen,<br/>
-        <span class="text-gradient-orange">statt Dogmatismus.</span>
-      </h2>
-      <div class="reveal reveal-delay-2 max-w-3xl">
-        <p class="text-xl md:text-2xl text-white/60 leading-relaxed font-light mb-8">
-          Ich nutze flexibel alle vier Quadranten der wissenschaftlichen Lerntheorie. Wer Prinzipien ausschließt, schränkt seinen Handlungsspielraum ein.
-        </p>
-        <p class="text-xl md:text-2xl text-white/60 leading-relaxed font-light">
-          Dabei ist ein <strong class="text-white font-semibold">positiver, respektvoller und gewaltfreier</strong> Umgang für mich die Basis. Nicht bloß ein Ziel, das ich ab und zu mal erreiche.
-        </p>
-      </div>
-      <p class="reveal reveal-delay-4 mt-6 max-w-3xl text-base md:text-lg text-white/45 leading-relaxed font-light">
-        „Strafe" klingt hart, ich weiß. In der Lerntheorie ist damit aber kein Schmerz und kein Zwang gemeint, sondern zum Beispiel, dass dein Hund kurz die Aufmerksamkeit verliert, wenn sich ein Verhalten nicht lohnen soll. Stachelhalsband, Würger oder Teletakt kommen mir nie an den Hund.
-      </p>
-
-      <h3 class="reveal mt-20 font-display font-extrabold text-2xl md:text-4xl text-white tracking-tight leading-[1.1] mb-8">
-        So sieht das <span class="text-gradient-orange">in der Praxis</span> aus.
-      </h3>
-      <ol class="grid md:grid-cols-3 gap-4">
-        {[
-          { title: "Erst die Alternative", text: "Bevor ich irgendetwas begrenze, lernt dein Hund, was er stattdessen tun soll. Und das lohnt sich für ihn richtig." },
-          { title: "Dann eine klare Grenze", text: "Wenn es nötig ist: kurz, im richtigen Moment und so leise wie möglich. Ein Abbruchsignal, ein Schritt in den Weg. Kein Dauergemecker." },
-          { title: "Sofort zurück ins Lob", text: "Direkt danach rufe ich das bekannte Verhalten ab und belohne es. So versteht dein Hund nicht nur, was nicht geht, sondern was stattdessen klappt." },
-        ].map((s, i) => (
-          <li class={`reveal reveal-delay-${i + 1} bg-anthrazit-3 rounded-2xl p-6 border border-white/6`}>
-            <div class="font-display font-extrabold text-orange text-sm tracking-[0.2em] mb-3">{String(i + 1).padStart(2, "0")}</div>
-            <h4 class="font-display font-bold text-lg text-white mb-2">{s.title}</h4>
-            <p class="text-[15px] text-white/60 leading-relaxed">{s.text}</p>
-          </li>
+    <!-- PHILOSOPHIE -->
+    <section class="sec bg-2" id="ansatz">
+      <span class="tag">Mein Ansatz</span>
+      <h2 class="lit" aria-label="Alle Möglichkeiten nutzen, statt Dogmatismus."><span data-words aria-hidden="true">Alle Möglichkeiten nutzen,</span><br><span data-words class="hot" aria-hidden="true">statt Dogmatismus.</span></h2>
+      <p class="sub" data-rv>Ich nutze flexibel alle vier Quadranten der wissenschaftlichen Lerntheorie. Wer Prinzipien ausschließt, schränkt seinen Handlungsspielraum ein.</p>
+      <p class="sub" data-rv style="--d:.09s">Dabei ist ein <strong>positiver, respektvoller und gewaltfreier</strong> Umgang für mich die Basis. Nicht bloß ein Ziel, das ich ab und zu mal erreiche.</p>
+      <p class="small" data-rv>„Strafe" klingt hart, ich weiß. In der Lerntheorie ist damit aber kein Schmerz und kein Zwang gemeint, sondern zum Beispiel, dass dein Hund kurz die Aufmerksamkeit verliert, wenn sich ein Verhalten nicht lohnen soll. Stachelhalsband, Würger oder Teletakt kommen mir nie an den Hund.</p>
+      <h3 class="h3p" data-rv>So sieht das <span style="color:var(--orange)">in der Praxis</span> aus.</h3>
+      <ol class="rail hours three" data-stagger>
+        {praxisSchritte.map((s, i) => (
+          <li data-rv="r"><span class="hn">{String(i + 1).padStart(2, "0")}</span><h3>{s.title}</h3><p>{s.text}</p></li>
         ))}
       </ol>
-
-      <div class="reveal mt-10 grid md:grid-cols-2 gap-4">
-        <div class="rounded-2xl p-6 border border-white/6 bg-anthrazit-2">
-          <h4 class="font-display font-bold text-lg text-white mb-2">Erst muss dein Hund lernen können</h4>
-          <p class="text-[15px] text-white/60 leading-relaxed">Ein Hund in Panik oder im Tunnel lernt nichts, weder durch Lob noch durch Grenzen. Dann geht es zuerst um Abstand und Sicherheit. Trainiert wird dort, wo dein Hund gefordert ist, aber nicht überfordert.</p>
-        </div>
-        <div class="rounded-2xl p-6 border border-white/6 bg-anthrazit-2">
-          <h4 class="font-display font-bold text-lg text-white mb-2">Gewalt ist keine Erziehung</h4>
-          <p class="text-[15px] text-white/60 leading-relaxed">Schlagen, Treten, an der Leine hochziehen, Schmerz oder Strom: Das ist kein Training, sondern Tierschutzverstoß. Ziel jeder Grenze ist, dass sie bald gar nicht mehr nötig ist.</p>
-        </div>
+      <p class="rail-hint" aria-hidden="true">Wischen für mehr →</p>
+      <div class="pillars two" data-stagger>
+        <article class="pillar" data-rv><h3 style="font-size:1.35rem">Erst muss dein Hund lernen können</h3><p>Ein Hund in Panik oder im Tunnel lernt nichts, weder durch Lob noch durch Grenzen. Dann geht es zuerst um Abstand und Sicherheit. Trainiert wird dort, wo dein Hund gefordert ist, aber nicht überfordert.</p></article>
+        <article class="pillar" data-rv><h3 style="font-size:1.35rem">Gewalt ist keine Erziehung</h3><p>Schlagen, Treten, an der Leine hochziehen, Schmerz oder Strom: Das ist kein Training, sondern Tierschutzverstoß. Ziel jeder Grenze ist, dass sie bald gar nicht mehr nötig ist.</p></article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- WARUM WOLFSKNIGGE -->
-  <section class="relative py-24 md:py-32 bg-anthrazit-2 text-white overflow-hidden noise">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(249,115,22,0.15),transparent_60%)]"></div>
-    <div class="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-orange/10 rounded-full blur-3xl blob-float-rev"></div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="reveal inline-block text-orange font-semibold uppercase text-sm tracking-[0.3em] mb-4">Der Name</span>
-        <h2 class="reveal reveal-delay-1 text-4xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.05] mb-6">
-          Warum eigentlich <span class="text-gradient-orange">"WolfsKnigge"</span>?
-        </h2>
-        <p class="reveal reveal-delay-2 text-lg text-white/50 font-light">
-          Der Name ist kein Zufall. Er verbindet zwei zentrale Aspekte des Trainings: das Ursprüngliche und das gelebte Miteinander.
-        </p>
+    <!-- NAME -->
+    <section class="sec bg-1" id="name">
+      <span class="tag">Der Name</span>
+      <h2 class="lit" aria-label={'Warum eigentlich "WolfsKnigge"?'}><span data-words aria-hidden="true">Warum eigentlich</span> <span data-words class="hot" aria-hidden="true">"WolfsKnigge"?</span></h2>
+      <p class="sub" data-rv>Der Name ist kein Zufall. Er verbindet zwei zentrale Aspekte des Trainings: das Ursprüngliche und das gelebte Miteinander.</p>
+      <div class="pillars two" data-stagger>
+        <article class="pillar" data-rv><span class="pn" aria-hidden="true">01</span><h3>Der Wolf</h3><p>Steht für das <strong style="color:#fff">natürliche Verhalten</strong> unserer Hunde. Ihre Authentizität, Instinkte und ihr tief verwurzeltes Sozialverhalten.</p></article>
+        <article class="pillar" data-rv><span class="pn" aria-hidden="true">02</span><h3>Der Knigge</h3><p>Symbolisiert den <strong style="color:#fff">Verhaltenskodex im Alltag</strong>. Die Fähigkeit, Regeln zu verstehen und sich in unsere Gesellschaft zu integrieren.</p></article>
       </div>
+      <p class="small" data-rv>WolfsKnigge steht für die Balance aus <strong style="color:#fff">natürlichem Ausdruck</strong> und <strong style="color:#fff">alltagstauglicher Erziehung</strong>.</p>
+    </section>
 
-      <div class="grid md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
-        <div class="reveal group relative bg-gradient-to-br from-orange/20 to-anthrazit-3 rounded-3xl p-8 md:p-10 border border-orange/20 hover:border-orange/50 transition-all hover:-translate-y-1 duration-500">
-          <div class="text-6xl mb-4">🐺</div>
-          <h3 class="font-display font-extrabold text-3xl text-orange mb-4">Der Wolf</h3>
-          <p class="text-white/60 leading-relaxed text-lg">Steht für das <strong class="text-white">natürliche Verhalten</strong> unserer Hunde. Ihre Authentizität, Instinkte und ihr tief verwurzeltes Sozialverhalten.</p>
-        </div>
-        <div class="reveal reveal-delay-1 group relative bg-gradient-to-br from-tuerkis/10 to-anthrazit-3 rounded-3xl p-8 md:p-10 border border-tuerkis/20 hover:border-tuerkis/40 transition-all hover:-translate-y-1 duration-500">
-          <div class="text-6xl mb-4">📖</div>
-          <h3 class="font-display font-extrabold text-3xl text-tuerkis mb-4">Der Knigge</h3>
-          <p class="text-white/60 leading-relaxed text-lg">Symbolisiert den <strong class="text-white">Verhaltenskodex im Alltag</strong>. Die Fähigkeit, Regeln zu verstehen und sich in unsere Gesellschaft zu integrieren.</p>
-        </div>
-      </div>
-
-      <p class="reveal reveal-delay-2 text-center text-white/55 mt-10 text-lg italic max-w-2xl mx-auto">
-        WolfsKnigge steht für die Balance aus <span class="text-white not-italic font-medium">natürlichem Ausdruck</span> und <span class="text-white not-italic font-medium">alltagstauglicher Erziehung</span>.
-      </p>
-    </div>
-  </section>
-
-  <!-- SOFT-BRIDGE ANGEBOTE -->
-  <section class="py-24 md:py-32 bg-anthrazit-2">
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="reveal inline-block text-orange font-semibold uppercase text-[13px] tracking-[0.3em] mb-4">Meine Angebote</span>
-        <h2 class="reveal reveal-delay-1 text-3xl md:text-[clamp(1.8rem,5vw,3.5rem)] font-display font-extrabold text-white tracking-tight leading-[1.1]">
-          Wo kann ich <span class="text-gradient-orange">für euch da sein</span>?
-        </h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5">
+    <!-- ANGEBOTE -->
+    <section class="sec bg-2" id="angebote">
+      <span class="tag">Meine Angebote</span>
+      <h2 class="lit" aria-label="Wo kann ich für euch da sein?"><span data-words aria-hidden="true">Wo kann ich</span> <span data-words class="hot" aria-hidden="true">für euch da sein?</span></h2>
+      <div class="stack">
         {angebote.map((a, i) => (
-          <a
-            href={a.href}
-            class={`reveal ${i > 0 ? `reveal-delay-${i}` : ''} group relative bg-anthrazit-3 rounded-3xl p-8 border border-white/4 hover:border-orange/30 hover:-translate-y-1 transition-all duration-500 overflow-hidden block`}
-          >
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange to-orange-dark opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <svg class="w-9 h-9 mb-5 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={a.icon}></svg>
-            <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-orange transition-colors">{a.title}</h3>
-            <p class="text-[14px] text-white/60 leading-relaxed mb-4">{a.text}</p>
-            <div class="inline-flex items-center gap-1.5 text-orange text-sm font-semibold">
-              Mehr erfahren
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </div>
-          </a>
+          <a class={`ocard ${a.cls} txt`} style={`--k:${i}`} href={a.href}><div class="ob"><span class="ok-k">{a.kat}</span><h3>{a.title}</h3><p>{a.text}</p><span class="go">Mehr erfahren<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section class="py-20 md:py-32 bg-anthrazit">
-    <div class="max-w-[900px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="text-center mb-12">
-        <span class="reveal inline-block text-orange font-semibold uppercase text-[13px] tracking-[0.3em] mb-4">Häufige Fragen</span>
-        <h2 class="reveal reveal-delay-1 text-3xl md:text-[clamp(2rem,5vw,3.8rem)] font-display font-extrabold text-white tracking-tight leading-[1.05]">
-          Was Halter <span class="text-gradient-orange">vorher wissen wollen.</span>
-        </h2>
-      </div>
-      <div class="space-y-3">
-        {faq.map((f, i) => (
-          <details name="faq" class={`reveal reveal-delay-${(i % 4) + 1} group bg-anthrazit-3 rounded-2xl border border-white/5 hover:border-orange/20 transition-colors overflow-hidden`}>
-            <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer list-none">
-              <span class="font-display font-bold text-white text-lg group-hover:text-orange transition-colors">{f.q}</span>
-              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange/10 border border-orange/20 flex items-center justify-center text-orange transition-transform group-open:rotate-45">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </span>
-            </summary>
-            <div class="px-6 pb-6 text-white/55 leading-relaxed text-[15px]">{f.a}</div>
-          </details>
+    <!-- FAQ -->
+    <section class="sec bg-1" id="faq">
+      <span class="tag">Häufige Fragen</span>
+      <h2 class="lit" aria-label="Was Halter vorher wissen wollen."><span data-words aria-hidden="true">Was Halter</span> <span data-words class="hot" aria-hidden="true">vorher wissen wollen.</span></h2>
+      <div class="faqs" data-stagger>
+        {faq.map((f) => (
+          <details class="faq" name="faq" data-rv><summary>{f.q}<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="fa">{f.a}</p></details>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FINAL CTA -->
-  <section class="relative py-32 md:py-48 bg-anthrazit text-white overflow-hidden noise">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.25),transparent_60%)]"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-orange/10 rounded-full blur-3xl blob-float"></div>
-    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="reveal text-5xl md:text-7xl lg:text-8xl font-display font-extrabold mb-8 tracking-tight leading-[0.95]">
-        Lass uns einfach <br/>
-        <span class="text-gradient-orange">mal telefonieren</span>.
-      </h2>
-      <p class="reveal reveal-delay-1 text-xl md:text-2xl text-white/50 mb-12 font-light">Kostet nichts, verpflichtet zu nichts. Du erzählst mir, was bei euch los ist, und ich sage dir ehrlich, ob und wie ich helfen kann.</p>
-      <div class="reveal reveal-delay-2 flex flex-wrap gap-4 justify-center">
-        <a href="https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20%0AZeit%20f%C3%BCr%20Anruf/Termin%3A%20" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display font-semibold px-10 py-[18px] text-[17px] transition-all shadow-[0_0_80px_rgba(37,211,102,0.25)] hover:scale-[1.03] active:scale-95">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.845L.057 23.428a.5.5 0 0 0 .614.614l5.638-1.47A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-          WhatsApp schreiben
-        </a>
-        <a href="/kontakt/" class="shine group inline-flex items-center gap-2 rounded-full bg-orange hover:bg-orange-dark text-white font-semibold px-10 py-5 text-lg transition-all shadow-2xl shadow-orange/40 hover:scale-[1.03]">
-          Kennenlerngespräch anfragen
-          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-        <a href="tel:+4915147736042" class="inline-flex items-center gap-2 rounded-full bg-white/5 backdrop-blur border border-white/20 hover:bg-white/10 text-white font-semibold px-10 py-5 text-lg transition-all">
-          📞 0151 47736042
-        </a>
+    <section class="sec bg-2 ziel" id="ziel">
+      <div class="halo" aria-hidden="true"></div>
+      <span class="tag">Kostenlos · Unverbindlich</span>
+      <h2 class="lit" aria-label="Lass uns einfach mal telefonieren."><span data-words aria-hidden="true">Lass uns einfach</span><br><span data-words class="hot" aria-hidden="true">mal telefonieren.</span></h2>
+      <p class="sub" data-rv>Kostet nichts, verpflichtet zu nichts. Du erzählst mir, was bei euch los ist, und ich sage dir ehrlich, ob und wie ich helfen kann.</p>
+      <div class="composer" data-rv>
+        <div class="js-only">
+          <h3>Worum geht es?</h3>
+          <div class="opts" data-k="anliegen" role="group" aria-label="Anliegen wählen">
+            <button class="chip" type="button" aria-pressed="false">Leinenpöbeln</button>
+            <button class="chip" type="button" aria-pressed="false">Angst</button>
+            <button class="chip" type="button" aria-pressed="false">Rückruf</button>
+            <button class="chip" type="button" aria-pressed="false">Welpe</button>
+            <button class="chip" type="button" aria-pressed="false">Alltag und Basics</button>
+            <button class="chip" type="button" aria-pressed="false">Etwas anderes</button>
+          </div>
+          <h3>Wo wohnt ihr?</h3>
+          <div class="opts" data-k="ort" role="group" aria-label="Wohnort wählen">
+            <button class="chip" type="button" aria-pressed="false">Kiel</button>
+            <button class="chip" type="button" aria-pressed="false">Rendsburg</button>
+            <button class="chip" type="button" aria-pressed="false">Eckernförde</button>
+            <button class="chip" type="button" aria-pressed="false">Neumünster</button>
+            <button class="chip" type="button" aria-pressed="false">Umland</button>
+          </div>
+          <h3>Wie geht’s am liebsten weiter? <small>(optional)</small></h3>
+          <div class="opts" data-k="weiter" role="group" aria-label="Wie es weitergehen soll">
+            <button class="chip" type="button" aria-pressed="false" data-line="Termin gerne direkt hier per WhatsApp">Termin direkt per WhatsApp</button>
+            <button class="chip" type="button" aria-pressed="false" data-line="Gerne kurz telefonieren">Kurz telefonieren</button>
+          </div>
+          <h3>Deine Nachricht</h3>
+          <p class="bubble" id="bubble" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-wa" id="waSend" href="https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20%0A%0AHier%20ist%20Platz%20f%C3%BCr%20deinen%20Text%3A%20" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp schreiben</a>
+        <div class="talk-alt one">
+          <a class="btn btn-ghost" href="/kontakt/">Kennenlerngespräch anfragen</a>
+          <a class="btn btn-ghost" href="tel:+4915147736042"><svg aria-hidden="true"><use href="#i-phone"/></svg>0151 47736042</a>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="ziel-trust" data-stagger>
+        <span data-rv><svg aria-hidden="true"><use href="#i-check-c"/></svg>Kostenlos &amp; unverbindlich</span>
+        <span data-rv><svg aria-hidden="true"><use href="#i-clock"/></svg>Antwort meist &lt; 24 h</span>
+        <span data-rv><svg aria-hidden="true"><use href="#i-pin"/></svg>Anfahrt im 35-km-Radius</span>
+      </div>
+    </section>
+    <figure class="walk"><img src="/images/rene_suka_wald.webp" alt="René und Suka gehen nebeneinander einen Waldweg entlang" width="1200" height="1600" loading="lazy" data-par></figure>
+  </main>
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -643,4 +312,4 @@ const angebote = [
     }
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map((f)=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))})} />
-</Layout>
+</WkLayout>

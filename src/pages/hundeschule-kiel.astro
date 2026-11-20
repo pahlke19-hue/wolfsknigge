@@ -1,6 +1,6 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import CityPage from "../components/CityPage.astro";
+import WkLayout from "../layouts/WkLayout.astro";
+import WkCityPage from "../components/wk/WkCityPage.astro";
 
 const features = [
   { bold: "Schnell bei dir in Kiel", text: "Direkt aus Bredenbek über die A210/A215. In Gaarden, Wik, Projensdorf oder Hassee bin ich in rund 20 Minuten bei dir zuhause oder im Park." },
@@ -33,7 +33,7 @@ const ortsFaq = [
 ];
 ---
 
-<Layout title="Hundeschule Kiel & Hundetrainer Kiel | WolfsKnigge" description="Mobile Hundeschule Kiel: 300+ Teams, 5,0 auf Google. René Pahlke kommt zu dir – Hilfe bei Leinenaggression & Angst. Training an Kiellinie & Schrevenpark.">
+<WkLayout title="Hundeschule Kiel & Hundetrainer Kiel | WolfsKnigge" description="Mobile Hundeschule Kiel: 300+ Teams, 5,0 auf Google. René Pahlke kommt zu dir – Hilfe bei Leinenaggression & Angst. Training an Kiellinie & Schrevenpark." preloadImage="/images/hundeschule_in_sehestedt.webp">
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -53,7 +53,7 @@ const ortsFaq = [
     },
     "areaServed": { "@type": "City", "name": "Kiel" }
   })} />
-  <CityPage
+  <WkCityPage
     city="Kiel"
     title="Hundeschule Kiel: mobiles Training für <span>Problemverhalten</span> & Alltag"
     heroSubtitle="Schluss mit Stress an der Förde. Ich komme zu dir nach Kiel und wir lösen das Problem dort, wo es entsteht."
@@ -68,4 +68,4 @@ const ortsFaq = [
     anamneseText="Der erste Schritt: ausführliche Bestandsaufnahme & individuelle Trainingsplanung. Direkt bei dir zuhause in Kiel."
     welpenText="Welpenschule Kiel mit Plan: Sozialisierung im echten Stadtleben statt isolierter Spielplatz. Gewöhnung an Joggern, Radfahrern, Stadtlärm."
   />
-</Layout>
+</WkLayout>
