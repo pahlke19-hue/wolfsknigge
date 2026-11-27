@@ -130,6 +130,11 @@
   /* Einblenden beim Scrollen: data-rv="" (von unten), "l", "r", "z" (Zoom), "pop".
      Eltern mit data-stagger staffeln ihre Kinder. */
   var rvEls = $$('[data-rv]');
+  var revs = $$('.reveal');
+  /* Was schon im ersten Bildschirm steht, bleibt sofort sichtbar (schnellere Anzeige).
+     Versteckt wird erst ab Klasse .rv, also nachdem dieses Skript gelaufen ist. */
+  rvEls.concat(revs).forEach(function (el) { if (el.getBoundingClientRect().top < vh) el.classList.add('in'); });
+  root.classList.add('rv');
   $$('[data-stagger]').forEach(function (p) {
     var n = 0;
     Array.prototype.forEach.call(p.children, function (c) {
@@ -145,7 +150,6 @@
     rvEls.forEach(function (el) { el.classList.add('in'); });
   }
   /* Ältere Bausteine mit .reveal (Blog-Karten) */
-  var revs = $$('.reveal');
   if (hasIO && !calm) {
     var revIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); } });

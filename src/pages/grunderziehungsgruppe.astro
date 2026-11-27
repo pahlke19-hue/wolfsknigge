@@ -76,6 +76,7 @@ const testimonials = [
   { name: "Gabriele B.", text: "… er macht Unterricht der auch in Wirklichkeit passieren kann." },
   { name: "Christina M.", text: "Professionelle, freundliche Hundeschule. Gerne wieder!" },
 ];
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Grunderziehungsgruppe (AlltagsKnigge) | Kiel & Rendsburg" description="Grunderziehung in der Kleingruppe: Leinenführigkeit, Rückruf & Frustrationstoleranz im echten Alltag. Max. 7 Teams in Kiel & Rendsburg, Einstieg jederzeit." preloadImage="/images/grunderziehungsgruppe_spaziergang.webp">
@@ -107,7 +108,7 @@ const testimonials = [
       <ul class="proof" data-stagger>
         <li data-rv="pop"><b><span class="grad">Max. 7</span></b>Teams</li>
         <li data-rv="pop"><b>Jederzeit</b>Einstieg möglich</li>
-        <li data-rv="pop"><b>5,0<span style="color:var(--orange)">★</span></b>15 Bewertungen</li>
+        <li data-rv="pop"><b>5,0<span style="color:var(--orange)">★</span></b>{BEWERTUNGEN} Bewertungen</li>
       </ul>
       <div class="nexts" data-stagger>
         <a class="next" href={BUCHEN} target="_blank" rel="noopener noreferrer" data-rv><i aria-hidden="true"></i><span><b>Kiel:</b> Einstieg jederzeit · noch 2 Plätze frei</span></a>
@@ -130,7 +131,7 @@ const testimonials = [
 
     <!-- STIMMEN -->
     <section class="sec bg-2 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((dup) => (
           <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>
@@ -152,7 +153,7 @@ const testimonials = [
       </div>
       <ul class="stats facts" data-rv>
         <li><b class="grad">300+</b>Teams begleitet</li>
-        <li><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li><b>35 km</b>mobil um Bredenbek</li>
       </ul>
     </section>

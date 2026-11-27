@@ -340,7 +340,6 @@ h2{font:800 clamp(1.85rem,7.6vw,2.3rem)/1.05 var(--display);letter-spacing:-.03e
 .legal{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.05);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.35)}
 .legal nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 .legal button{font-size:13px;color:inherit}
-.draft-note{display:block;margin-top:18px;font-size:12px;color:rgba(255,255,255,.3)}
 
 /* ---------- Tab-Leiste unten (B) mit Menü für alle Unterseiten ---------- */
 .tabs{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;align-items:end;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(20,20,22,.97);border-top:1px solid var(--line2)}
@@ -602,14 +601,14 @@ h2{font:800 clamp(1.85rem,7.6vw,2.3rem)/1.05 var(--display);letter-spacing:-.03e
         }
 
 /* ===== Einblenden beim Scrollen (data-rv) ===== */
-.js:not(.calm) [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.js:not(.calm) [data-rv="l"]{transform:translateX(-36px)}
-.js:not(.calm) [data-rv="r"]{transform:translateX(36px)}
-.js:not(.calm) [data-rv="z"]{transform:scale(1.12)}
-.js:not(.calm) [data-rv="pop"]{transform:scale(.4)}
-.js:not(.calm) [data-rv].in{opacity:1;transform:none}
-.js:not(.calm) [data-rv="z"].in{transition-duration:.9s,1.4s}
-.js:not(.calm) [data-rv="pop"].in{transition-timing-function:ease,cubic-bezier(.34,1.56,.64,1)}
+.rv:not(.calm) [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv:not(.calm) [data-rv="l"]{transform:translateX(-36px)}
+.rv:not(.calm) [data-rv="r"]{transform:translateX(36px)}
+.rv:not(.calm) [data-rv="z"]{transform:scale(1.12)}
+.rv:not(.calm) [data-rv="pop"]{transform:scale(.4)}
+.rv:not(.calm) [data-rv].in{opacity:1;transform:none}
+.rv:not(.calm) [data-rv="z"].in{transition-duration:.9s,1.4s}
+.rv:not(.calm) [data-rv="pop"].in{transition-timing-function:ease,cubic-bezier(.34,1.56,.64,1)}
 .stack.flow .ocard{position:relative;top:auto;min-height:0}
 .ocard figure img.ptop{object-position:50% 25%}
 

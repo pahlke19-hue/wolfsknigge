@@ -149,6 +149,7 @@ const termine: TerminZeile[] = [
   { format: "Zusammen-Wachsen", datum: "Folgt", ort: "Region Kiel / Rendsburg", preis: "35 €", plaetze: "Warteliste offen" },
   { format: "Bindungs-Walk", datum: "Folgt", ort: "Region Kiel / Rendsburg", preis: "35 €", plaetze: "Warteliste offen" },
 ];
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Social Walk für Hunde & Pöbel-Walk | WolfsKnigge" description="Social Walks rund um Kiel & Rendsburg: Zusammen-Wachsen, Bindungs-Walk und Pöbel-Walk für leinenaggressive Hunde. Mehr als nur Gassi gehen." preloadImage="/images/hundeschule_eckernförde_strand.webp">
@@ -179,7 +180,7 @@ const termine: TerminZeile[] = [
       <ul class="proof" data-stagger>
         <li data-rv="pop"><b><span class="grad">3</span></b>Formate</li>
         <li data-rv="pop"><b>max. 8</b>Teams pro Walk</li>
-        <li data-rv="pop"><b>5,0<span style="color:var(--orange)">★</span></b>15 Bewertungen</li>
+        <li data-rv="pop"><b>5,0<span style="color:var(--orange)">★</span></b>{BEWERTUNGEN} Bewertungen</li>
       </ul>
       <div class="nexts" data-rv>
         <a class="next" href="#termine"><i aria-hidden="true"></i><span data-poebel-box data-nur-erster>
@@ -211,7 +212,7 @@ const termine: TerminZeile[] = [
 
     <!-- STIMMEN -->
     <section class="sec bg-1 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((dup) => (
           <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>
@@ -250,7 +251,7 @@ const termine: TerminZeile[] = [
       </div>
       <ul class="stats facts" data-rv>
         <li><b class="grad">300+</b>Teams begleitet</li>
-        <li><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li><b>35 km</b>mobil um Bredenbek</li>
       </ul>
     </section>

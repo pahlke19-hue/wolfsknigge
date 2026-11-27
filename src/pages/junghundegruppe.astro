@@ -44,6 +44,7 @@ const testimonials = [
   { name: "Gabriele B.", text: "… er macht Unterricht der auch in Wirklichkeit passieren kann." },
   { name: "Christina M.", text: "Professionelle, freundliche Hundeschule. Gerne wieder!" },
 ];
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Junghundekurs & Junghundegruppe | WolfsKnigge" description="Junghundegruppe für Hunde von 5 Monaten bis 2 Jahren: Impulskontrolle, Frust, Ablenkung. Sa & So 10 Uhr, wechselnde Orte um Kiel und Rendsburg. 25 € pro Termin." preloadImage="/images/hundetraining_am_nok-1200.webp">
@@ -91,7 +92,7 @@ const testimonials = [
 
     <!-- STIMMEN -->
     <section class="sec bg-2 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((dup) => (
           <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>

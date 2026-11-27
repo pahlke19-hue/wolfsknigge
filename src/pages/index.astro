@@ -108,6 +108,7 @@ const videoSchema = {
   publisher: { "@type": "Organization", name: "WolfsKnigge", url: "https://wolfsknigge.de" },
 };
 const faqSchema = {"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map((f)=>({"@type":"Question",name:f.frage,acceptedAnswer:{"@type":"Answer",text:f.antwort}}))};
+import { BEWERTUNGEN } from "../data/google";
 ---
 <WkLayout title="Mobile Hundeschule Schleswig-Holstein | WolfsKnigge" description="Mobile Hundeschule für Kiel, Rendsburg, Eckernförde & Neumünster. Spezialisiert auf Leinenaggression, Angst & Problemverhalten – Training bei dir vor Ort." preloadImage="/images/rene_und_suka.webp">
   <Fragment slot="head">
@@ -144,12 +145,12 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage",mainEntity:
     <section class="sec first" id="hallo">
       <p class="lead" data-rv>Kenne ich, da war ich mit meinem ersten Hund auch. Ich bin René, mobiler Hundetrainer für <a href="/hundeschule-kiel/">Kiel</a>, <a href="/hundeschule-rendsburg/">Rendsburg</a>, <a href="/hundeschule-eckernfoerde/">Eckernförde</a> und <a href="/hundeschule-neumuenster/">Neumünster</a>, spezialisiert auf genau solche Fälle. Wir trainieren bei dir vor Ort, nicht auf dem Hundeplatz.</p>
       <div class="sig" data-rv="l">
-        <img src="/images/rene_mit_tierschutzhund.webp" alt="" width="52" height="52" loading="lazy">
+        <img src="/images/rene_mit_tierschutzhund-160.webp" alt="" width="52" height="52" loading="lazy">
         <div><strong>René Pahlke</strong><span>Hundetrainer, WolfsKnigge</span></div>
       </div>
       <ul class="proof" data-stagger>
         <li data-rv><b><span class="grad">300+</span></b>Kunden-Teams</li>
-        <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><svg aria-hidden="true"><use href="#i-g"/></svg><span class="grad">5,0</span></b>15 Bewertungen ↗</a></li>
+        <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><svg aria-hidden="true"><use href="#i-g"/></svg><span class="grad">5,0</span></b>{BEWERTUNGEN} Bewertungen ↗</a></li>
         <li data-rv><b>&lt; 24<span style="color:var(--orange)">h</span></b>Antwortzeit</li>
       </ul>
       <div class="helps" data-rv>
@@ -243,7 +244,7 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage",mainEntity:
       <div class="g-card" data-rv="z">
         <div class="num"><svg aria-hidden="true"><use href="#i-g"/></svg>5,0</div>
         <span class="stars" aria-hidden="true">★★★★★</span>
-        <p>15 Bewertungen auf Google, alle mit fünf Sternen.</p>
+        <p>{BEWERTUNGEN} Bewertungen auf Google, alle mit fünf Sternen.</p>
         <a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer">Alle Bewertungen lesen ↗</a>
       </div>
     </section>
@@ -304,7 +305,7 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage",mainEntity:
         <p class="handle" data-rv>Hundetrainer, mobil rund um Bredenbek</p>
         <ul class="stats" data-stagger>
           <li data-rv><b class="grad">300+</b>Teams begleitet</li>
-          <li data-rv><b>5,0 ★</b>aus 15 Bewertungen</li>
+          <li data-rv><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
           <li data-rv><b>35 km</b>mobil um Bredenbek</li>
         </ul>
         <div class="bio" data-rv>

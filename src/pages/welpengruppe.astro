@@ -26,6 +26,12 @@ function formatKursstart(k: { datum: string; zeit: string }): string {
   return `${wochentag}, ${tag}.${monat}. · ${k.zeit} Uhr`;
 }
 
+function kurzStart(k: { datum: string }): string {
+  const wt = new Date(`${k.datum}T12:00:00`).toLocaleDateString("de-DE", { weekday: "short" });
+  const [, monat, tag] = k.datum.split("-");
+  return `${wt}, ${tag}.${monat}.`;
+}
+
 const inhalte = [
   { icon: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>', title: "Grundsignale", text: "Sitz, Platz, Rückruf & Co., spielerisch aufgebaut und vom ersten Tag an alltagstauglich." },
   { icon: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/>', title: "Alltagstraining", text: "Leinenführigkeit, Impulskontrolle, Frustrationstoleranz und entspanntes Ruhe-/Deckentraining." },
@@ -121,6 +127,7 @@ const testimonials = [
   { name: "Ina L.", text: "Wir haben dir innerhalb so kurzer Zeit wirklich deutliche positive Veränderung unserer Hündin zu verdanken!" },
   { name: "Christina M.", text: "Professionelle, freundliche Hundeschule. Gerne wieder!" },
 ];
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Welpenkurs & Welpenschule Rendsburg & Kiel | WolfsKnigge" description="Welpenkurs und Welpengruppe für Rendsburg & Kiel: Sozialkontakt, Umweltgewöhnung, Grundsignale. 8 Termine, max. 7 Teams, mobil bei dir im Umland." preloadImage="/images/hundetraining_gruppenstunde.webp">
@@ -129,7 +136,10 @@ const testimonials = [
     <img class="phero-img" src="/images/hundetraining_gruppenstunde.webp" alt="Gruppenstunde mit mehreren Hunden und ihren Haltern" width="1200" height="1600" fetchpriority="high" style="object-position:50% 40%">
     <div class="phero-shade" aria-hidden="true"></div>
     <div class="phero-copy">
-      <p class="pill"><i aria-hidden="true"></i>WelpenKnigge</p>
+      <p class="pill"><i aria-hidden="true"></i>WelpenKnigge · Start <span data-kursstart>
+        {kommendeKursstarts.map((k, i) => <span data-kurs={k.datum} hidden={i > 0}>{kurzStart(k)}</span>)}
+        <span data-kurs-fallback hidden={kommendeKursstarts.length > 0}>folgt</span>
+      </span></p>
       <h1 class="ph-h">
         <span class="s">Welpenkurs in Rendsburg &amp; Kiel</span>
         <span class="b">Was er jetzt lernt,</span>
@@ -189,7 +199,7 @@ const testimonials = [
 
     <!-- STIMMEN -->
     <section class="sec bg-1 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((dup) => (
           <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>
@@ -211,7 +221,7 @@ const testimonials = [
       </div>
       <ul class="stats facts" data-rv>
         <li><b class="grad">300+</b>Teams begleitet</li>
-        <li><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li><b>35 km</b>mobil um Bredenbek</li>
       </ul>
     </section>
@@ -225,7 +235,7 @@ const testimonials = [
         {phasen.map((p) => <article class="pillar" data-rv><span class="pn" aria-hidden="true">{p.nr}</span><span class="ok-k">{p.subtitel}</span><h3>{p.titel}</h3><p>{p.text}</p></article>)}
       </div>
       <blockquote class="quote">
-        <p class="lit" aria-label={'„Die Welpenzeit ist kein Selbstläufer, aber mit dem richtigen Start wird sie zum Geschenk fürs ganze Hundeleben."'}><span data-words aria-hidden="true">„Die Welpenzeit ist</span> <span data-words class="hot" aria-hidden="true">kein Selbstläufer,</span> <span data-words aria-hidden="true">aber mit dem richtigen Start wird sie zum Geschenk fürs ganze Hundeleben."</span></p>
+        <p class="lit"><span data-words>„Die Welpenzeit ist</span> <span data-words class="hot">kein Selbstläufer,</span> <span data-words>aber mit dem richtigen Start wird sie zum Geschenk fürs ganze Hundeleben."</span></p>
         <cite>René Pahlke</cite>
       </blockquote>
     </section>

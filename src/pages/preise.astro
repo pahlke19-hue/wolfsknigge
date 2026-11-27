@@ -224,6 +224,7 @@ const faq = [
 const PORTAL = "https://rene-pahlke-hundetraining.123hundeschule.de/preise";
 const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20";
 const PORTAL_HINWEIS = "Die Buchung läuft sicher über mein Kursportal 123Hundeschule – öffnet in einem neuen Tab.";
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Preise & Angebote | WolfsKnigge Hundeschule" description="Preise für mobiles Hundetraining in Kiel, Rendsburg, Eckernförde & Neumünster. Einzelstunden, Pakete, Intensivkurse und Gruppenangebote von WolfsKnigge." preloadImage="/images/suka_am_strand.webp">
@@ -241,8 +242,8 @@ const PORTAL_HINWEIS = "Die Buchung läuft sicher über mein Kursportal 123Hunde
         <span class="b grad">sich lohnt.</span>
       </h1>
       <div class="ph-cta" style="grid-template-columns:1fr">
-        <a class="btn btn-orange" href={PORTAL} target="_blank" rel="noopener noreferrer">Direkt buchen<svg aria-hidden="true"><use href="#i-cal"/></svg></a>
         <a class="btn btn-wa" href={WA} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Frage per WhatsApp</a>
+        <a class="btn btn-orange" href={PORTAL} target="_blank" rel="noopener noreferrer">Direkt buchen<svg aria-hidden="true"><use href="#i-cal"/></svg></a>
       </div>
       <p class="ph-note">{PORTAL_HINWEIS}</p>
     </div>
@@ -333,7 +334,7 @@ const PORTAL_HINWEIS = "Die Buchung läuft sicher über mein Kursportal 123Hunde
     </section>
 
     <section class="sec bg-2 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((kopie) => (
           <ul class="tk-track" aria-hidden={kopie ? "true" : undefined}>
@@ -345,7 +346,7 @@ const PORTAL_HINWEIS = "Die Buchung läuft sicher über mein Kursportal 123Hunde
       </div>
       <ul class="stats facts" data-stagger>
         <li data-rv="pop"><b class="grad">300+</b>Teams begleitet</li>
-        <li data-rv="pop"><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li data-rv="pop"><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li data-rv="pop"><b>35 km</b>mobil um Bredenbek</li>
       </ul>
     </section>

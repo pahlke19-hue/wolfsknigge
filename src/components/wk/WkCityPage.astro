@@ -84,6 +84,7 @@ const [extraFirst, ...extraRest] = p.extraContent ?? [];
 const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20";
 const orte = ["Kiel", "Rendsburg", "Eckernförde", "Neumünster", "Umland"];
 const formName = `kontakt-${p.city.toLowerCase()}`;
+import { BEWERTUNGEN } from "../../data/google";
 ---
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map((f)=>({"@type":"Question",name:f.frage,acceptedAnswer:{"@type":"Answer",text:f.antwort.replace(/<[^>]+>/g, "")}}))})} />
@@ -117,7 +118,7 @@ const formName = `kontakt-${p.city.toLowerCase()}`;
     </div>
     <ul class="proof" data-stagger>
       <li data-rv><b><span class="grad">300+</span></b>Glückliche Teams</li>
-      <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><svg aria-hidden="true"><use href="#i-g"/></svg><span class="grad">5,0</span></b>15 Bewertungen ↗</a></li>
+      <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><svg aria-hidden="true"><use href="#i-g"/></svg><span class="grad">5,0</span></b>{BEWERTUNGEN} Bewertungen ↗</a></li>
       <li data-rv><b>&lt; 24<span style="color:var(--orange)">h</span></b>Antwortzeit</li>
     </ul>
   </section>
@@ -174,7 +175,7 @@ const formName = `kontakt-${p.city.toLowerCase()}`;
     <div class="g-card" data-rv>
       <div class="num"><svg aria-hidden="true"><use href="#i-g"/></svg>5,0</div>
       <span class="stars" aria-hidden="true">★★★★★</span>
-      <p>15 Bewertungen auf Google, alle mit fünf Sternen.</p>
+      <p>{BEWERTUNGEN} Bewertungen auf Google, alle mit fünf Sternen.</p>
       <a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer">Alle Bewertungen lesen ↗</a>
     </div>
   </section>
@@ -249,7 +250,7 @@ const formName = `kontakt-${p.city.toLowerCase()}`;
       <p class="handle" data-rv>Dein Trainer in {p.city}</p>
       <ul class="stats" data-stagger>
         <li data-rv><b class="grad">300+</b>Teams erfolgreich begleitet</li>
-        <li data-rv><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li data-rv><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li data-rv><b>35 km</b>mobil um Bredenbek</li>
       </ul>
       <div class="bio" data-rv>

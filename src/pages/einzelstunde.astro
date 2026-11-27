@@ -80,6 +80,7 @@ const preisPunkte = [
   "Nachfragen nach der Stunde möglich",
   "Anfahrt bis 25 km frei, darüber 0,30 €/km",
 ];
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Einzeltraining für Hunde: Hundetrainer kommt zu dir" description="100% Fokus auf dich und deinen Hund. Individuelles, mobiles Training in Kiel, Rendsburg & Umgebung – flexible Termine statt starrer Kurszeiten." preloadImage="/images/rene_unterordnung.webp">
@@ -125,7 +126,7 @@ const preisPunkte = [
 
     <!-- STIMMEN: durchlaufendes Band -->
     <section class="sec bg-2 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((dup) => (
           <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>
@@ -147,7 +148,7 @@ const preisPunkte = [
       </div>
       <ul class="stats facts" data-rv>
         <li><b class="grad">300+</b>Teams begleitet</li>
-        <li><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li><b>35 km</b>mobil um Bredenbek</li>
       </ul>
     </section>
@@ -202,7 +203,7 @@ const preisPunkte = [
         {pillars.map((p) => <article class="pillar" data-rv><span class="pn" aria-hidden="true">{p.nr}</span><span class="ok-k">{p.subtitel}</span><h3>{p.titel}</h3><p>{p.text}</p></article>)}
       </div>
       <blockquote class="quote">
-        <p class="lit" aria-label="„Ein Hund, der nicht versteht warum, wird es auch morgen nicht tun. Verstehen kommt vor Gehorchen.“"><span data-words aria-hidden="true">„Ein Hund, der nicht versteht warum,</span> <span data-words class="hot" aria-hidden="true">wird es auch morgen nicht tun.</span> <span data-words aria-hidden="true">Verstehen kommt vor Gehorchen.“</span></p>
+        <p class="lit"><span data-words>„Ein Hund, der nicht versteht warum,</span> <span data-words class="hot">wird es auch morgen nicht tun.</span> <span data-words>Verstehen kommt vor Gehorchen.“</span></p>
         <cite>René Pahlke</cite>
       </blockquote>
     </section>

@@ -14,6 +14,10 @@
     </div>
   </div>
 </div>
+<script is:inline>
+  // Banner sofort zeigen, ohne auf das Hauptskript zu warten (schnellere Anzeige)
+  try { if (!localStorage.getItem("wk-consent")) document.getElementById("cookie-consent").classList.remove("hidden"); } catch (e) {}
+</script>
 
 <script>
   const KEY = "wk-consent";
@@ -40,7 +44,7 @@
     })(w, document, "script", "dataLayer", GTM_ID);
   }
 
-  function grant() {
+  function grant(sofort = true) {
     gtag("consent", "update", {
       ad_storage: "granted",
       ad_user_data: "granted",
@@ -50,7 +54,7 @@
       personalization_storage: "granted",
     });
     w.__consentGranted = true;
-    loadGTM();
+    if (sofort) loadGTM();
   }
 
   const show = () => banner?.classList.remove("hidden");
@@ -81,11 +85,17 @@
   w.openCookieSettings = show;
 
   const saved = localStorage.getItem(KEY);
-  if (saved === "granted") grant();
+  if (saved === "granted") grant(false);
   else if (!saved) show();
 
   // Advanced Consent Mode: GTM laedt immer. Ohne Einwilligung bleiben alle Consent-Typen "denied",
   // Google-Tags senden dann nur cookielose Pings. Nicht-Google-Tags (Clarity, Meta) muessen in GTM
   // per "Zusaetzliche Einwilligung erforderlich" an analytics_storage/ad_storage gebunden sein.
-  loadGTM();
+  // GTM erst nach dem Laden der Seite starten, damit der erste Bildschirm schneller steht.
+  // Klick-Ereignisse landen vorher im dataLayer und werden nachgeholt; bei der ersten Berührung
+  // startet GTM sofort.
+  const spaeter = () => setTimeout(loadGTM, 300);
+  if (document.readyState === "complete") spaeter();
+  else window.addEventListener("load", spaeter, { once: true });
+  window.addEventListener("pointerdown", loadGTM, { once: true });
 </script>

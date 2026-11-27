@@ -69,8 +69,8 @@
 .sec-head .more{margin-top:0;white-space:nowrap;font-size:14px}
 .idx-sec{padding-top:40px}
 @media (prefers-reduced-motion:no-preference){
-  .js:not(.calm) .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),border-color .3s ease}
-  .js:not(.calm) .reveal.in{opacity:1;transform:none}
+  .rv:not(.calm) .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),border-color .3s ease}
+  .rv:not(.calm) .reveal.in{opacity:1;transform:none}
 }
 
 @media (min-width:960px){

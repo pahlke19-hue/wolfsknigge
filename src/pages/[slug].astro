@@ -25,6 +25,8 @@ const related = all
   .filter((p) => p.id !== post.id)
   .sort((a, b) => sameCat(b) - sameCat(a) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+import { BEWERTUNGEN } from "../data/google";
+import { kartenbild } from "../data/kartenbild";
 ---
 
 <WkLayout
@@ -109,7 +111,7 @@ const related = all
     </article>
 
     <section class="sec bg-1 ticker-sec" id="stimmen">
-      <a class="g-line" data-rv href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" data-rv href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         <ul class="tk-track"><li class="tk"><blockquote>„Man merkt, dass er sich wirklich für uns interessiert und helfen möchte die Problempunkte anzugehen.“</blockquote><cite>Jori K. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir fühlen uns nach etlichen Trainerwechseln von René wirklich verstanden und gut bei ihm aufgehoben mit unseren Problemen.“</blockquote><cite>Kim R. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Ich kann diesen gewaltfreien aber sehr konsequenten Hundetrainer nur wärmstens empfehlen.“</blockquote><cite>Astrid J. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir haben dir innerhalb so kurzer Zeit wirklich deutliche positive Veränderung unserer Hündin zu verdanken!“</blockquote><cite>Ina L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René strahlt absolute Ruhe aus und überträgt das auch auf Mensch und Tier.“</blockquote><cite>Mi W. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René konnte durch seine ruhige und sehr dem Tier zugewandte Art, erste Erfolge erzielen …“</blockquote><cite>Uwe L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Seine Trainingsmethoden sind sehr verständlich und helfen uns super im Alltag.“</blockquote><cite>Antje P. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Professionelle, freundliche Hundeschule. Gerne wieder!“</blockquote><cite>Christina M. <span aria-hidden="true">★★★★★</span></cite></li></ul>
         <ul class="tk-track" aria-hidden="true"><li class="tk"><blockquote>„Man merkt, dass er sich wirklich für uns interessiert und helfen möchte die Problempunkte anzugehen.“</blockquote><cite>Jori K. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir fühlen uns nach etlichen Trainerwechseln von René wirklich verstanden und gut bei ihm aufgehoben mit unseren Problemen.“</blockquote><cite>Kim R. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Ich kann diesen gewaltfreien aber sehr konsequenten Hundetrainer nur wärmstens empfehlen.“</blockquote><cite>Astrid J. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Wir haben dir innerhalb so kurzer Zeit wirklich deutliche positive Veränderung unserer Hündin zu verdanken!“</blockquote><cite>Ina L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René strahlt absolute Ruhe aus und überträgt das auch auf Mensch und Tier.“</blockquote><cite>Mi W. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„René konnte durch seine ruhige und sehr dem Tier zugewandte Art, erste Erfolge erzielen …“</blockquote><cite>Uwe L. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Seine Trainingsmethoden sind sehr verständlich und helfen uns super im Alltag.“</blockquote><cite>Antje P. <span aria-hidden="true">★★★★★</span></cite></li><li class="tk"><blockquote>„Professionelle, freundliche Hundeschule. Gerne wieder!“</blockquote><cite>Christina M. <span aria-hidden="true">★★★★★</span></cite></li></ul>
@@ -170,7 +172,7 @@ const related = all
         <div class="pgrid">
           {related.map((p) => (
             <article class="pc reveal">
-              <figure><img src={p.data.heroImage} alt={p.data.heroAlt} width="1024" height="640" loading="lazy"><span class="pc-cat">{p.data.category}</span></figure>
+              <figure><img src={kartenbild(p.data.heroImage)} alt={p.data.heroAlt} width="1024" height="640" loading="lazy"><span class="pc-cat">{p.data.category}</span></figure>
               <div class="pc-b">
                 <h3><a href={`/${p.id}/`}>{p.data.title}</a></h3>
                 <p>{p.data.excerpt}</p>

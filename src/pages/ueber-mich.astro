@@ -57,6 +57,7 @@ const angebote = [
 
 const wordband = ["Fair", "Fundiert", "Individuell", "Mobil", "Gewaltfrei", "Wissenschaftlich", "Ehrlich", "Alltagsnah"];
 const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%20%0AWohnort%3A%20";
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Über mich: René Pahlke – Gründer von WolfsKnigge" description="Wer steckt hinter WolfsKnigge? Erfahre mehr über mich als Hundetrainer, meine Ausbildung, meinen Weg und wie es zum Namen WolfsKnigge kam." preloadImage="/images/hundeschule_in_sehestedt.webp">
@@ -86,7 +87,7 @@ const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%
     <section class="sec first" id="hallo">
       <p class="lead" data-rv>Hundetrainer für Kiel, Rendsburg, Neumünster &amp; Eckernförde. <strong>Spezialisiert auf Problemverhalten. Fair und fundiert, immer ohne Gewalt.</strong></p>
       <ul class="proof" data-stagger>
-        <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><span class="grad">5,0</span><span style="color:#facc15">★</span></b>15 Bewertungen ↗</a></li>
+        <li data-rv><a href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen"><b><span class="grad">5,0</span><span style="color:#facc15">★</span></b>{BEWERTUNGEN} Bewertungen ↗</a></li>
         <li data-rv><b>300+</b>Teams</li>
         <li data-rv><b>&lt; 24<span style="color:var(--orange)">h</span></b>Antwort</li>
       </ul>
@@ -113,7 +114,7 @@ const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%
 
     <!-- STIMMEN: durchlaufendes Band -->
     <section class="sec bg-1 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((dup) => (
           <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>
@@ -145,7 +146,7 @@ const WA = "https://wa.me/4915147736042?text=Hallo%20Ren%C3%A9%2C%0AAnliegen%3A%
         </article>
       </div>
       <blockquote class="quote" data-rv="z">
-        <p class="lit" aria-label={'"Meine Hunde haben mir beigebracht, erst zu denken und dann zu handeln. Einen Plan zu haben, bevor ich loslege. Ruhe auszustrahlen, auch wenn in mir gerade alles andere als ruhig ist. Konsequent zu bleiben und meinen eigenen Frust dabei hintenanzustellen."'}><span data-words aria-hidden="true">"Meine Hunde haben mir beigebracht,</span> <span data-words class="hot" aria-hidden="true">erst zu denken und dann zu handeln.</span> <span data-words aria-hidden="true">Einen Plan zu haben, bevor ich loslege. Ruhe auszustrahlen, auch wenn in mir gerade alles andere als ruhig ist. Konsequent zu bleiben und meinen eigenen Frust dabei hintenanzustellen."</span></p>
+        <p class="lit"><span data-words>"Meine Hunde haben mir beigebracht,</span> <span data-words class="hot">erst zu denken und dann zu handeln.</span> <span data-words>Einen Plan zu haben, bevor ich loslege. Ruhe auszustrahlen, auch wenn in mir gerade alles andere als ruhig ist. Konsequent zu bleiben und meinen eigenen Frust dabei hintenanzustellen."</span></p>
         <cite>René Pahlke</cite>
       </blockquote>
     </section>

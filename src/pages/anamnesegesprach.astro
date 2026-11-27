@@ -76,6 +76,7 @@ const testimonials = [
   { name: "Antje P.", text: "Seine Trainingsmethoden sind sehr verständlich und helfen uns super im Alltag." },
   { name: "Christina M.", text: "Professionelle, freundliche Hundeschule. Gerne wieder!" },
 ];
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="Verhaltensberatung Hund: Verhaltensanalyse bei dir zuhause" description="Verhaltensberatung für Hunde bei dir zuhause: Ich analysiere Problemverhalten wie Leinenaggression oder Angst. Kiel, Rendsburg, Eckernförde, Neumünster." preloadImage="/images/verhaltensanalyse_training_wiese.webp">
@@ -121,7 +122,7 @@ const testimonials = [
 
     <!-- STIMMEN -->
     <section class="sec bg-2 ticker-sec" id="stimmen">
-      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · 15 Bewertungen · Über 300 betreute Teams ↗</a>
+      <a class="g-line" href="https://g.page/r/Cd7XaBPmJ5fKEAE" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertungen von WolfsKnigge ansehen" data-rv><svg aria-hidden="true"><use href="#i-g"/></svg><span class="stars" aria-hidden="true">★★★★★</span>5,0 auf Google · {BEWERTUNGEN} Bewertungen · Über 300 betreute Teams ↗</a>
       <div class="ticker">
         {[false, true].map((dup) => (
           <ul class="tk-track" aria-hidden={dup ? "true" : undefined}>
@@ -143,7 +144,7 @@ const testimonials = [
       </div>
       <ul class="stats facts" data-rv>
         <li><b class="grad">300+</b>Teams begleitet</li>
-        <li><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li><b>35 km</b>mobil um Bredenbek</li>
       </ul>
     </section>
@@ -207,7 +208,7 @@ const testimonials = [
         {ergebnis.map((p) => <article class="pillar" data-rv><span class="pn" aria-hidden="true">{p.nr}</span><span class="ok-k">{p.subtitel}</span><h3>{p.titel}</h3><p>{p.text}</p></article>)}
       </div>
       <blockquote class="quote">
-        <p class="lit" aria-label="Symptome sieht jeder. Die Ursache zu finden, ist die eigentliche Arbeit."><span data-words aria-hidden="true">Symptome sieht jeder.</span> <span data-words class="hot" aria-hidden="true">Die Ursache zu finden, ist die eigentliche Arbeit.</span></p>
+        <p class="lit"><span data-words>Symptome sieht jeder.</span> <span data-words class="hot">Die Ursache zu finden, ist die eigentliche Arbeit.</span></p>
         <cite>René Pahlke</cite>
       </blockquote>
     </section>

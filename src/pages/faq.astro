@@ -61,6 +61,7 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+import { BEWERTUNGEN } from "../data/google";
 ---
 
 <WkLayout title="FAQ & Häufige Fragen | WolfsKnigge Hundeschule" description="Antworten auf die häufigsten Fragen zu Methoden, Ablauf und Preisen. Mobile Hundeschule für Kiel, Rendsburg, Eckernförde und Neumünster.">
@@ -107,7 +108,7 @@ const faqSchema = {
     <section class="sec bg-1 proof-sec" id="fakten">
       <ul class="proof" data-stagger>
         <li data-rv><b>300+</b>Teams begleitet</li>
-        <li data-rv><b>5,0 ★</b>aus 15 Bewertungen</li>
+        <li data-rv><b>5,0 ★</b>aus {BEWERTUNGEN} Bewertungen</li>
         <li data-rv><b>35 km</b>mobil um Bredenbek</li>
       </ul>
     </section>
