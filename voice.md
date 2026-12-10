@@ -10,7 +10,7 @@ Sprach- und Marken-Guidelines für alle WolfsKnigge-Texte (Website, Blog, Social
 
 - **René Pahlke** – Der Trainer hinter der Marke (Name wichtig, persönliche Ansprache).
 - **Spezialisierung**: Problemverhalten (Leinenaggression, Angst, Jagdverhalten).
-- **Erfahrung**: 100+ Teams erfolgreich begleitet.
+- **Erfahrung**: 300+ Teams erfolgreich begleitet.
 - **Geografie**: Mobil in Kiel, Rendsburg, Eckernförde, Neumünster (Schleswig-Holstein).
 - **Philosophie**: Gewaltfrei, fair, wissenschaftlich fundiert (alle 4 Quadranten der Lerntheorie).
 

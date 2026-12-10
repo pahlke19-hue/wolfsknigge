@@ -15,13 +15,13 @@ draft: false
 
 Die kurze Antwort vorweg: Sobald die Grundimmunisierung läuft, meist ab der 10. Lebenswoche, kann es losgehen. Aber das eigentlich Wichtige ist nicht das exakte Datum, sondern zu verstehen, warum dieses Zeitfenster überhaupt so eine Rolle spielt. Und gleich vorweg, damit du beim Weiterlesen ruhig bleibst: So ernst das Thema ist, du musst dafür kein Profi sein. Mit etwas Wissen und einem ruhigen Alltag machst du schon das meiste richtig.
 
-### Die Prägephase wartet nicht auf dich
+## Die Prägephase wartet nicht auf dich
 
 Welpen durchlaufen ungefähr ab der 3. Lebenswoche bis irgendwo zwischen der 12. und 16. Woche, bei manchen Hunden auch etwas länger, die sogenannte Sozialisierungsphase. In dieser Zeit ist ihr Gehirn besonders aufnahmebereit für neue Reize. Alles, was dein Welpe in dieser Zeit in Ruhe und positiv erlebt, andere Hunde, fremde Menschen, Kinder, Verkehr, Geräusche, wird als normal und unbedenklich abgespeichert. Was er in dieser Zeit gar nicht kennenlernt, muss er später oft mühsam und mit deutlich mehr Aufwand nachholen.
 
 Das Tückische daran: Diese Phase merkt man dem Welpen von außen nicht an. Er wirkt verspielt, neugierig, völlig unauffällig. Genau deshalb verschieben viele Halter den Gedanken an eine Welpenschule erst mal, schließlich läuft doch alles gut. Nur tickt im Hintergrund eine Uhr, die sich nicht anhalten lässt. Die Tür schließt sich nach und nach, spätestens um die 16. Woche wird es deutlich enger, egal ob du die Zeit genutzt hast oder nicht.
 
-### Was in dieser Zeit im Kopf deines Welpen passiert
+## Was in dieser Zeit im Kopf deines Welpen passiert
 
 In diesen Wochen vernetzt sich das Gehirn deines Welpen in einem Tempo, das es später nie wieder erreicht. Nervenzellen knüpfen massenhaft neue Verbindungen. Welche davon bleiben, entscheidet die Erfahrung: Was regelmäßig gebraucht wird, festigt sich. Was ungenutzt bleibt, baut der Körper wieder ab. In der Fachwelt heißt das schlicht „use it or lose it“.
 
@@ -29,7 +29,7 @@ Aus all diesen Erfahrungen baut sich dein Welpe eine Art inneren Maßstab: Das i
 
 Ein Punkt, der oft missverstanden wird: Der Begriff Prägephase klingt, als würde einmal alles festgelegt, und zwar für immer. So starr ist das beim Hund nicht. Fachlich spricht man von einer sensiblen Phase, in der Lernen besonders leicht fällt und besonders tief sitzt. Das Gehirn bleibt ein Leben lang formbar, später geht es nur deutlich mühsamer.
 
-### Stichwort Deprivation: Was passiert, wenn Reize fehlen
+## Stichwort Deprivation: Was passiert, wenn Reize fehlen
 
 Es gibt für den Fall, dass ein Welpe diese prägende Zeit in einer reizarmen Umgebung verbringt, einen Fachbegriff: Deprivation. Damit ist schlicht der Mangel an Erfahrungen gemeint. Ein Gehirn, das in den entscheidenden Wochen kaum etwas kennenlernt, lernt eben auch nicht, mit der ganz normalen Welt umzugehen. Im Ergebnis kann ein solcher Hund später vor Dingen erschrecken oder Angst entwickeln, die für andere Hunde absolut alltäglich sind. Ein vorbeifahrendes Auto, ein glatter Boden, ein Mensch mit Hut.
 
@@ -37,7 +37,7 @@ Ich will dir an der Stelle nichts vormachen, deshalb spreche ich das offen aus: 
 
 Mit anderen Worten: Du liest das hier, du machst dir Gedanken, und allein das schützt deinen Welpen schon vor dem Schlimmsten. Es geht nicht darum, ob du alles perfekt machst. Es geht darum, dass dein Welpe die Welt überhaupt kennenlernt.
 
-### Und keine Sorge, das ist kein Hexenwerk
+## Und keine Sorge, das ist kein Hexenwerk
 
 An dieser Stelle werden manche Halter ehrgeizig und basteln sich eine Liste mit hundert Reizen, die der Welpe bis zur 16. Woche abgehakt haben muss. Das brauchst du nicht, und ehrlich gesagt kann zu viel davon sogar schaden. Ein Welpe, der von morgens bis abends durch volle Innenstädte, über Hundewiesen und in jeden Trubel gezerrt wird, lernt nicht Gelassenheit, sondern Überforderung.
 
@@ -45,7 +45,7 @@ Worauf es wirklich ankommt, ist nicht die Menge, sondern die Qualität der Erfah
 
 Ein Detail, das viele überrascht: Ganz junge Welpen sind fast nur neugierig. Die Fähigkeit, sich zu fürchten, entwickelt sich erst ab etwa der 6. Lebenswoche. Ab dann geht es nicht mehr nur ums Kennenlernen, sondern auch darum, mit einem kleinen Schreck fertigzuwerden. Und das darf dein Welpe auch üben. Ein bisschen Aufregung, die er selbst bewältigt, macht ihn stabiler. Wer seinem Welpen jede Unsicherheit abnimmt, nimmt ihm genau diese Lernchance.
 
-### Was dein Welpe in dieser Zeit wirklich lernen sollte
+## Was dein Welpe in dieser Zeit wirklich lernen sollte
 
 Fachlich unterscheidet man zwei Bereiche, die beide in dieses Zeitfenster gehören:
 
@@ -58,7 +58,7 @@ Dazu kommen ein paar Dinge, die dein Welpe nicht von allein mitbringt:
 - **Ruhe.** Ein Welpe muss lernen abzuschalten, auch wenn um ihn herum etwas los ist. Ein fester Ruheplatz und eine Decke, auf der er entspannen lernt, sind mindestens so wichtig wie jedes Abenteuer.
 - **Frust aushalten.** Warten, nicht jedem Reiz hinterherrennen, akzeptieren, dass nicht alles sofort klappt. Das ist die Basis für Impulskontrolle, die du spätestens in der Pubertät dringend brauchst.
 
-### Impfung und Gesundheit: pragmatisch statt panisch
+## Impfung und Gesundheit: pragmatisch statt panisch
 
 Viele Halter stecken hier in einer Zwickmühle. Einerseits soll der Welpe geschützt sein, solange die Grundimmunisierung läuft. Andererseits tickt die Uhr. Wer mit jedem Kontakt bis zur allerletzten Impfung wartet, verschenkt einen großen Teil der sensiblen Phase. Komplett abschotten ist deshalb keine gute Idee, wahllos jeden fremden Hund beschnuppern lassen aber auch nicht.
 
@@ -69,7 +69,7 @@ So gehe ich das pragmatisch an:
 - **Nur gesunde Welpen in die Gruppe.** Altersgerecht geimpft, entwurmt, frei von Parasiten. Hat dein Welpe Durchfall oder erbricht er, bleibt er zu Hause. Bei so kleinen Hunden kann Flüssigkeitsverlust schnell gefährlich werden, im Zweifel lieber früh zum Tierarzt.
 - **Bis dahin die Welt trotzdem zeigen.** Vom Arm aus, aus dem offenen Kofferraum, von einer Bank am Rand des Geschehens. Geräusche, Untergründe und Menschen kennenlernen geht auch ganz ohne Kontakt zu fremden Hunden.
 
-### Worauf es bei der Wahl der Welpenschule ankommt
+## Worauf es bei der Wahl der Welpenschule ankommt
 
 Genau hier setzt eine gute Welpenschule an. Sie nimmt dir nicht den Alltag ab, aber sie gibt dem Ganzen Struktur und sorgt für die kontrollierten Begegnungen, die du allein so kaum hinbekommst. Allerdings nutzt nicht jede Welpenstunde das Zeitfenster gleich gut. Ein paar Dinge, auf die ich dir raten würde zu achten:
 
@@ -83,11 +83,11 @@ Genau hier setzt eine gute Welpenschule an. Sie nimmt dir nicht den Alltag ab, a
 
 Und noch ein Mythos, der sich hartnäckig hält: der sogenannte Welpenschutz. Den gibt es in dieser Form nicht. Nachsicht mit Welpen zeigen erwachsene Hunde, wenn überhaupt, in ihrer eigenen Familie. Ein fremder Hund auf dem Spaziergang ist dazu nicht verpflichtet. Lass deinen Welpen deshalb nicht einfach auf jeden erwachsenen Hund zustürmen.
 
-### Und wenn mein Welpe schon älter als 16 Wochen ist?
+## Und wenn mein Welpe schon älter als 16 Wochen ist?
 
 Keine Panik, falls dein Welpe diese erste Phase schon teilweise hinter sich hat. Die 16. Woche ist kein hartes Ende, sondern ein Punkt, ab dem sich die Tür allmählich schließt, nicht zuschlägt. Vieles lässt sich mit etwas mehr Geduld und gezieltem Training nachholen. Auch ein Hund, der nicht den optimalen Start hatte, kann ein souveräner Begleiter werden. Es kostet dann eben etwas mehr Zeit. Aber je früher du anfängst, desto leichter fällt es eurem gemeinsamen Alltag später.
 
-### Ausblick: Nach der Welpenzeit kommt die Pubertät
+## Ausblick: Nach der Welpenzeit kommt die Pubertät
 
 Ab etwa dem vierten Monat beginnt die Junghundezeit, äußerlich oft am Zahnwechsel zu erkennen. Dein Hund wird selbstständiger, probiert mehr aus, Jagdverhalten und Interesse am eigenen Revier werden deutlicher.
 
@@ -97,7 +97,7 @@ Wann das losgeht, hängt stark von der Größe ab. Kleine Hunde sind oft schon u
 
 Fachlich gilt die Pubertät als zweite sensible Phase. Das ist Risiko und Chance zugleich: Was jetzt geübt wird, festigt sich. Problemverhalten, das jetzt entsteht, leider auch. Deshalb ist die Welpenschule das Fundament, nicht der Abschluss. Bleib dran, auch wenn es mit vier Monaten gerade so schön läuft.
 
-### Was du jetzt tun kannst
+## Was du jetzt tun kannst
 
 Wenn dein Welpe gerade eingezogen ist oder bald einzieht, ist genau jetzt der richtige Moment, dich um die Welpenschule zu kümmern, nicht erst, wenn die ersten Unsicherheiten auffallen. In meiner Welpengruppe arbeite ich bewusst mit maximal sieben Teams, wechselnden Orten und genau dem ruhigen, strukturierten Aufbau, den dieses Zeitfenster braucht. Ohne Druck, ohne Reizüberflutung, im Tempo deines Welpen.
 

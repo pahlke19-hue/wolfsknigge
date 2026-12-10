@@ -16,7 +16,7 @@ draft: false
 
 Vielleicht kennst du das Gefühl. Ihr geht spazieren, und du bist eigentlich von der ersten Minute an angespannt. Du scannst die Umgebung nach anderen Hunden ab, weil du genau weißt, was gleich passiert. Kaum taucht einer auf, geht die Leine auf Spannung, dein Hund fixiert, bellt andere Hunde an, dreht durch. Oder es läuft andersherum, und er freut sich so wahnsinnig über jeden Menschen, dass er gar nicht mehr ansprechbar ist und dich förmlich hinter sich herzieht. So unterschiedlich das aussieht, dahinter steckt das Gleiche: Dein Hund ist innerlich einfach nicht ruhig. Und genau an der Stelle wird beim Training oft der falsche Hebel angesetzt.
 
-### Der Denkfehler: "Mein Hund braucht mehr Impulskontrolle"
+## Der Denkfehler: "Mein Hund braucht mehr Impulskontrolle"
 
 Der naheliegende Gedanke ist ja, dem Hund beizubringen, sich zusammenzureißen. Er soll abwarten lernen, sich beherrschen. Also wird im Belohnungsaufschub gearbeitet. Warten, bis das Leckerli freigegeben wird, warten vor dem Napf, warten vor der Tür. Das klingt total logisch, und für den Moment funktioniert es ja sogar.
 
@@ -24,7 +24,7 @@ Nur trainierst du damit eben genau das: dass dein Hund sich zusammenreißt. Du f
 
 Das ist das Tückische an dieser Sache. Es fühlt sich nach Fortschritt an, deshalb machen viele genau so jahrelang weiter. Am Ende steht dann ein vier oder fünf Jahre alter Hund, der oberflächlich ein paar Kommandos kann, aber an der eigentlichen Ursache wurde nie wirklich gearbeitet. Einfach, weil sie nie erkannt wurde.
 
-### Die echte Ursache: Frustrationstoleranz
+## Die echte Ursache: Frustrationstoleranz
 
 In den allermeisten Fällen steckt hinter der Pöbelei eine zu geringe **Frustrationstoleranz**. Dein Hund hat schlicht nie gelernt, mit diesem unangenehmen Gefühl umzugehen, wenn er nicht sofort bekommt, was er will. Egal ob das der Kontakt zum anderen Hund ist, die Begrüßung beim Menschen oder einfach das Abbauen seiner eigenen Anspannung.
 
@@ -32,7 +32,7 @@ Und Frustrationstoleranz ist kein Kommando, das man eben mal abruft. Das ist ein
 
 Das dauert länger und sieht nicht so spektakulär aus wie irgendein schneller Anti-Pöbel-Trick. Aber es ist der einzige Weg, der am Ende wirklich trägt.
 
-### Bruno, der Eurasier
+## Bruno, der Eurasier
 
 Wie das in der Praxis aussieht, zeigt vielleicht am besten die Geschichte von Bruno, einem Eurasier. Bruno zog an der Leine, war total schlecht orientiert, bellte andere Hunde an und drehte komplett auf, sobald jemand durchs Dorf lief. Dahinter stand eine massive innere Unruhe. Wie ernst so etwas werden kann, hat ein Vorfall gezeigt, der seine Halterin zutiefst erschüttert hat: Bruno ist vom Grundstück gelaufen und hat einen vorbeigehenden Nachbarn gebissen.
 
@@ -44,7 +44,7 @@ Also haben wir nicht bei der Leinenpöbelei angefangen, sondern ganz unten, bei 
 
 Und das Schöne ist: Ich habe Bruno und seine Halterin am Ende gemeinsam durch den Wesenstest gebracht, die beiden haben keine Auflagen bekommen. Heute gehen sie ganz entspannt spazieren. Es wird niemand mehr angesprochen, es wird nicht mehr zu Passanten gezogen, andere Hunde werden nicht mehr angebellt. Aus einem Hund, der außer Kontrolle geraten ist, ist wieder ein echter Teampartner geworden. Genau für solche Momente mache ich diesen Job.
 
-### Leinenaggression: Nicht jeder Hund pöbelt aus dem gleichen Grund
+## Leinenaggression: Nicht jeder Hund pöbelt aus dem gleichen Grund
 
 Bei Bruno waren es vor allem Frust und eine dauerhaft hohe Erregung. Das sehe ich oft, aber nicht immer. Von außen sieht Leinenpöbeln fast immer gleich aus. Was dabei im Hund passiert, kann aber völlig unterschiedlich sein, und je nach Motiv sieht auch das Training anders aus.
 
@@ -57,7 +57,7 @@ Ein Punkt wird dabei gern übersehen: Schmerzen. Ein Hund, dem etwas wehtut, hat
 
 Oft ist es eine Mischung. Deshalb schaue ich mir die Begegnungen genau an, bevor ich einen Trainingsplan mache.
 
-### Warum gerade die Leine alles verschärft
+## Warum gerade die Leine alles verschärft
 
 Für unangenehme oder bedrohliche Situationen haben Hunde im Kern vier Strategien. In der Verhaltensbiologie spricht man von den 4 Fs:
 
@@ -70,7 +70,7 @@ Angriff ist für die meisten Hunde nicht die erste Wahl, sondern das, was übrig
 
 Dazu kommt, dass die Leine deine eigene Anspannung direkt überträgt. Wenn du beim Anblick eines Hundes die Leine kurz nimmst und die Luft anhältst, merkt dein Hund das sofort. Hunde orientieren sich stark daran, wie ihr Mensch eine Situation einschätzt. Deine Ruhe ist deshalb kein netter Nebeneffekt, sondern Teil des Trainings.
 
-### Woran du erkennst, dass es gleich knallt
+## Woran du erkennst, dass es gleich knallt
 
 Pöbeln kommt selten aus dem Nichts. Fast immer zeigt dein Hund vorher, dass es ihm zu viel wird. Die ersten Signale sind leise und gehen im Alltag schnell unter:
 
@@ -88,7 +88,7 @@ Wird es ernster, verändert sich der ganze Körper:
 
 Je früher du reagierst, desto leichter wird es. Bei den ersten leisen Zeichen kannst du meist noch entspannt Abstand schaffen. Wenn dein Hund schon steif ist und fixiert, erreichst du ihn mit Signalen kaum noch. Und Knurren ist eine Warnung, kein Angriff. Ein Hund, der warnt, gibt allen Beteiligten Zeit.
 
-### Reizschwelle und Erholung: Warum Abstand kein Rückschritt ist
+## Reizschwelle und Erholung: Warum Abstand kein Rückschritt ist
 
 Jeder Hund hat einen Punkt, an dem er kippt. Davor nimmt er den anderen Hund wahr, ist aufmerksam, aber noch bei dir. Er kann Futter nehmen, sich zu dir umdrehen, ein Signal umsetzen. Dahinter ist er im Tunnel. Dann übernimmt das Stresssystem, und Lernen findet praktisch nicht mehr statt. Ein Hund in diesem Zustand übt nichts, er übersteht nur.
 
@@ -98,7 +98,7 @@ Genauso wichtig ist, was nach einer heftigen Begegnung passiert. Die akute Alarm
 
 Für den Alltag heißt das: Nach einem Knall ruhig weitergehen, kein weiteres Programm, danach genug Ruhe und Schlaf. Und auch scheinbar Schönes zählt mit. Ein Hund, der beim Anblick von Menschen jault und zittert, freut sich oft nicht einfach, sondern ist hoch erregt.
 
-### Was du ab heute anders machen kannst
+## Was du ab heute anders machen kannst
 
 Ein paar ehrliche Sachen, die du sofort umsetzen kannst. Wobei ich gleich dazusage: Der wirklich nachhaltige Weg führt über strukturiertes Training und nicht über einen einzelnen Kniff.
 
@@ -108,7 +108,7 @@ Ein paar ehrliche Sachen, die du sofort umsetzen kannst. Wobei ich gleich dazusa
 - **Schaff Abstand, bevor es knallt.** Sobald dein Hund die ersten Signale zeigt: Bogen laufen, Straßenseite wechseln, in eine Einfahrt ausweichen oder umdrehen. Frontal auf einem schmalen Weg aufeinander zuzugehen ist für viele Hunde schon Druck. Damit gibst du ihm genau den Ausweg zurück, den ihm die Leine nimmt.
 - **Verhindere, dass sich das Muster weiter festigt.** Jede Pöbelei, die aus Sicht deines Hundes funktioniert, macht sie stabiler. Such dir für die Trainingszeit ruhigere Strecken und Uhrzeiten. Aber vermeide nicht dauerhaft alles, sonst wird euer Radius immer kleiner. Management ist eine Brücke, keine Lösung.
 
-### Wann ein Maulkorb sinnvoll ist
+## Wann ein Maulkorb sinnvoll ist
 
 Ein Maulkorb heißt nicht, dass dein Hund "böse" ist. Er ist eine Sicherheitsmaßnahme. Ich rate dazu, wenn dein Hund schon geschnappt oder gebissen hat, wenn du nicht sicher einschätzen kannst, was im Ernstfall passiert, oder wenn du ihn in einer Begegnung womöglich nicht halten kannst. Im Zweifel lieber mit. Mit Maulkorb bist du selbst entspannter, und genau das kommt bei deinem Hund an.
 
@@ -117,7 +117,7 @@ Zwei Dinge sind dabei entscheidend:
 - **Aufbauen, bevor du ihn brauchst.** Führ den Maulkorb in kleinen Schritten und mit Belohnung ein, bis dein Hund ihn gern trägt. Wer ihn erst im Ernstfall aufsetzt, riskiert, dass der Hund ihn mit Stress verbindet.
 - **Die Passform muss stimmen.** Dein Hund muss darin hecheln, trinken und das Maul weit öffnen können. Vorne braucht die Nase Platz, das Polster darf nicht in die Augen drücken, und ein zusätzlicher Riemen verhindert, dass er abgestreift wird. Stoffschlaufen, die das Maul zuhalten, sind für Spaziergänge ungeeignet, weil der Hund darin nicht richtig hecheln kann.
 
-### Worauf es am Ende ankommt
+## Worauf es am Ende ankommt
 
 Leinenaggression verschwindet nicht, indem man sie wegdrückt. Sie verschwindet, wenn dein Hund lernt, mit dem Gefühl klarzukommen, das sie überhaupt auslöst. Das braucht etwas Geduld und einen ehrlichen Blick auf euren Alltag. Aber ich verspreche dir, es lohnt sich, an der Wurzel anzusetzen und nicht an der Spitze.
 

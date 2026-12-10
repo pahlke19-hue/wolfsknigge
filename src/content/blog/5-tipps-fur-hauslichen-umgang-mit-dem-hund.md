@@ -13,7 +13,7 @@ _Wie ihr miteinander und nicht nebeneinander her lebt._
 
 Im Alltag mit unseren Hunden sind klare Regeln, Konsequenz und ein harmonisches Miteinander entscheidend. Viele Hundebesitzer denken dabei vor allem an positive Verstärkung – und ohne Frage ist das eine sehr zentrale und effektive Methode. Aber sie ist nur ein Teil eines großen „Methoden-Werkzeugkoffers". Im Folgenden findest du 5 Tipps, die dir helfen sollen, zuhause einen entspannten, alltagstauglichen und respektvollen Umgang mit deinem Hund zu etablieren. Dabei berücksichtigen wir nicht nur positive Verstärkung, sondern blicken methodenoffen auf das große Ganze.
 
-### 1. Klare Regeln und Strukturen schaffen
+## 1. Klare Regeln und Strukturen schaffen
 
 Hunde brauchen verlässliche Orientierung und eine klare Vorstellung davon, was erlaubt ist und was nicht. Ein Leben ohne Regeln sorgt schnell für Verunsicherung – daraus können wiederum unerwünschte Verhaltensweisen entstehen.
 
@@ -23,7 +23,7 @@ Hunde brauchen verlässliche Orientierung und eine klare Vorstellung davon, was 
 
 **Tipp:** Selbst wenn mehrere Familienmitglieder beteiligt sind, sollte jeder dieselben Grundregeln anwenden. Einheitlichkeit ist das A und O.
 
-### 2. Konsequenz heißt nicht Härte
+## 2. Konsequenz heißt nicht Härte
 
 Konsequenz im Training wird oft missverstanden. Sie bedeutet nicht, den Hund hart zu bestrafen oder laut zu werden. Es geht vielmehr darum, **klare, nachvollziehbare Reaktionen** auf das Verhalten des Hundes zu zeigen – im Positiven wie im Negativen.
 
@@ -32,7 +32,7 @@ Konsequenz im Training wird oft missverstanden. Sie bedeutet nicht, den Hund har
 
 **Tipp:** Auch eine klare, ruhige Körpersprache oder ein bestimmtes Abbruchsignal kann dein Hund als Signal für „Bitte unterbreche dieses Verhalten" verstehen. Wichtig: Das Abbruchsignal sollte gezielt eingesetzt und dem Hund vorher beigebracht werden, damit es weder einschüchternd noch verwirrend wirkt.
 
-### 3. Gemeinsame Beschäftigung statt Parallel-Programm
+## 3. Gemeinsame Beschäftigung statt Parallel-Programm
 
 „Miteinander und nicht nebeneinander her" bedeutet, dass Hund und Mensch bewusst gemeinsame Aktivitäten haben sollten. Das stärkt eure Beziehung, bietet mentale Auslastung und beugt Langeweile beim Hund vor.
 
@@ -42,7 +42,7 @@ Konsequenz im Training wird oft missverstanden. Sie bedeutet nicht, den Hund har
 
 **Tipp:** Die Nasenarbeit (z.B. Leckerchensuche in der Wohnung) ist eine super Möglichkeit, deinen Hund – vor allem an Schlechtwettertagen – geistig auszulasten und gleichzeitig eure Beziehung zu festigen.
 
-### 4. Grenzen setzen – aber fair und nachvollziehbar
+## 4. Grenzen setzen – aber fair und nachvollziehbar
 
 Nicht jedes Fehlverhalten verschwindet mit reiner positiver Verstärkung. Manchmal braucht es ein klares „Bis hierhin und nicht weiter". Das schließt eine gute, moderne Hundeerziehung aber nicht aus, solange du rücksichtsvoll und fair bleibst.
 
@@ -52,7 +52,7 @@ Nicht jedes Fehlverhalten verschwindet mit reiner positiver Verstärkung. Manchm
 
 **Wichtig:** Strafen im Sinne von Schmerzen oder Einschüchterung sind nicht nur tierschutzrechtlich problematisch, sondern oft kontraproduktiv. Der Hund lernt dabei wenig. Daher immer überlegt und methodenoffen vorgehen, ohne Gewalt oder übertriebene Härte.
 
-### 5. Kontinuierliche Kommunikation und Feedback
+## 5. Kontinuierliche Kommunikation und Feedback
 
 Dein Hund lebt mit dir unter einem Dach – es ist also nicht damit getan, einmal in der Woche eine Stunde Hundeschule zu besuchen. Ein guter Trainingsansatz läuft rund um die Uhr: im Zusammenspiel, im Alltag, bei jeder Begegnung.
 

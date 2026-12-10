@@ -17,7 +17,7 @@ Die täglichen Spaziergänge sind für unsere Hunde die aufregendsten Momente de
 
 Als erfahrener Hundetrainer in Kiel weiß ich, wie wichtig abwechslungsreiche und gut strukturierte Spaziergänge sind. Sie lasten den Hund nicht nur körperlich, sondern auch geistig aus und beugen so Verhaltensproblemen vor. Hier sind meine fünf besten Tipps für die perfekte Gassirunde:
 
-### 1. Routen-Roulette: Entdecke Kiel und Umgebung neu
+## 1. Routen-Roulette: Entdecke Kiel und Umgebung neu
 
 **Der Vorteil:** Neue Umgebungen bieten unzählige neue Gerüche und Reize. Das ist für die Hundenase wie eine spannende Zeitung zu lesen und lastet deinen Hund mental optimal aus. Ein geistig ausgelasteter Hund ist ein entspannter Hund.
 
@@ -27,7 +27,7 @@ Verlasse die ausgetretenen Pfade! Kiel bietet eine fantastische Vielfalt an Gass
 - **Für die Waldbader:** Das Wildgehege Hasseldieksdamm oder der Forstbaumgarten in Düsternbrook sind ideal für ausgedehnte Runden im Grünen.
 - **Für die Stadt-Entdecker:** Auch ein kontrollierter Spaziergang durch ruhigere Wohngegenden in Kiel-Wik, Holtenau oder Schilksee kann für deinen Hund eine spannende Erfahrung sein.
 
-### 2. Schnüffel-Spaß statt sturem Marschieren
+## 2. Schnüffel-Spaß statt sturem Marschieren
 
 **Der Vorteil:** Schnüffeln ist ein Grundbedürfnis des Hundes. Erlaubst du ihm ausgiebig zu schnüffeln, senkt das seinen Stresspegel und macht ihn zufrieden. Es ist eine einfache Form der artgerechten Beschäftigung. Warum ruhige Nasenarbeit einem [gestressten Hund](/stress-beim-hund/) mehr hilft als das nächste Ballspiel, erkläre ich in einem eigenen Artikel.
 
@@ -38,7 +38,7 @@ Anstatt deinen Hund zügig von A nach B zu führen, baue bewusst „Schnüffel-P
 
 Dieses kleine Umdenken weg vom reinen „Kilometerfressen" hin zum gemeinsamen Erleben wird die Qualität eurer Spaziergänge enorm steigern.
 
-### 3. Trainingseinheiten „to go": Festige die Grundlagen
+## 3. Trainingseinheiten „to go": Festige die Grundlagen
 
 **Der Vorteil:** Kurze, spielerische Trainingseinheiten während des Spaziergangs festigen nicht nur die Grundkommandos in einer ablenkungsreichen Umgebung, sondern stärken auch deine Rolle als wichtiger Sozialpartner.
 
@@ -47,7 +47,7 @@ Nutze die natürliche Umgebung für kleine Übungen. Das macht mehr Spaß als im
 - **Leinenführigkeit üben:** Bleib stehen, sobald die Leine auf Spannung gerät und geh erst weiter, wenn die Leine wieder locker ist. Ein paar Minuten konsequentes Training pro Spaziergang bewirken Wunder.
 - **Grundkommandos:** Ein „Sitz" vor dem Überqueren einer Straße, ein „Platz" auf einer Parkbank oder ein zuverlässiger [Rückruf](/rueckruf-hund-kommt-nicht/) aus dem Spiel heraus – der Spaziergang ist die perfekte Generalprobe.
 
-### 4. Die Kunst der Hundebegegnung: Souverän statt gestresst
+## 4. Die Kunst der Hundebegegnung: Souverän statt gestresst
 
 **Der Vorteil:** Entspannte Hundebegegnungen sind der Schlüssel zu stressfreien Spaziergängen. Durch gezieltes Management und Training lernt dein Hund, in Anwesenheit anderer Hunde ruhig und gelassen zu bleiben.
 
@@ -57,7 +57,7 @@ Für viele Hundehalter in Kiel sind Begegnungen mit Artgenossen der reinste Stre
 - **Positive Verknüpfung:** Belohne deinen Hund für ruhiges Verhalten und einen Blick zu dir, sobald ein anderer Hund in Sicht kommt.
 - **Professionelle Hilfe:** Wenn Hundebegegnungen ein großes Problem darstellen, ist ein gezieltes Einzeltraining mit einem erfahrenen Hundetrainer der beste Weg. Auch sogenannte „Social Walks", also Lernspaziergänge in der Gruppe, können helfen.
 
-### 5. Social Walk: Gemeinsam statt einsam
+## 5. Social Walk: Gemeinsam statt einsam
 
 **Der Vorteil:** In einer kontrollierten Gruppe lernen Hunde, die Anwesenheit von Artgenossen zu tolerieren und sich an ihrem Menschen zu orientieren. Dies ist besonders wertvoll für unsichere oder reaktive Hunde.
 

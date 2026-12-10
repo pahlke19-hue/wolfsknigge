@@ -14,7 +14,7 @@ draft: false
 
 Das Wort Problemhund klingt nach einem Urteil. Nach einem Hund, der einfach so ist, mit dem man sich abfinden muss. So sehe ich das überhaupt nicht. Hinter dem, was wir als Problemverhalten erleben, steckt in den allermeisten Fällen ein Hund, der mit einer Situation überfordert ist und keinen anderen Weg kennt, damit umzugehen. Das Verhalten ist nicht das eigentliche Problem. Es ist das Symptom. Und an Symptomen kann man wunderbar jahrelang herumdoktern, ohne dass sich grundlegend etwas ändert.
 
-### Was wir überhaupt unter einem Problemhund verstehen
+## Was wir überhaupt unter einem Problemhund verstehen
 
 Die Hunde, die zu mir kommen, sehen ganz unterschiedlich aus. Der eine pöbelt an der Leine und dreht bei jeder Hundebegegnung durch. Der andere knurrt, sobald sich jemand seinem Futternapf oder seinem Platz nähert. Wieder ein anderer verkriecht sich bei jedem fremden Geräusch und traut sich kaum vor die Tür. Von außen wirkt das wie drei völlig verschiedene Baustellen. Tatsächlich ist die Frage in jedem dieser Fälle dieselbe: Was ist hier eigentlich der Auslöser, und was steckt emotional dahinter?
 

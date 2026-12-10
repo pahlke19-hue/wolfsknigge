@@ -15,7 +15,7 @@ draft: false
 
 Vorweg: Den einen Preis gibt es nicht. Hundetraining ist in Deutschland kein geschützter Beruf, jeder darf eine Hundeschule aufmachen und seinen Preis selbst festlegen. Genau deshalb lohnt es sich zu verstehen, was hinter den Zahlen steckt, bevor du dich nur am günstigsten Angebot orientierst.
 
-### Die kurze Antwort vorweg
+## Die kurze Antwort vorweg
 
 Damit du nicht den ganzen Text lesen musst, um eine Zahl zu bekommen, hier die grobe Orientierung für Deutschland:
 
@@ -27,7 +27,7 @@ Damit du nicht den ganzen Text lesen musst, um eine Zahl zu bekommen, hier die g
 
 Das sind Spannen, keine festen Werte. Wo genau ein Trainer liegt, hängt von einigen Dingen ab, die man von außen nicht sofort sieht.
 
-### Warum eine Hundeschule mal 50 und mal 100 Euro kostet
+## Warum eine Hundeschule mal 50 und mal 100 Euro kostet
 
 Der größte Unterschied entsteht nicht durch Willkür, sondern durch das, was hinter dem Preis steht. Ein paar Faktoren bestimmen den Stundensatz wirklich:
 
@@ -40,7 +40,7 @@ Der größte Unterschied entsteht nicht durch Willkür, sondern durch das, was h
 
 Kurz gesagt: Ein höherer Preis ist kein Beweis für Qualität, aber ein sehr niedriger Preis sollte dich stutzig machen. Frag dich, was bei 50 Euro alles wegfallen muss, damit es sich für den Trainer überhaupt noch rechnet.
 
-### Die versteckten Kosten, an die kaum jemand denkt
+## Die versteckten Kosten, an die kaum jemand denkt
 
 Der Stundenpreis ist das eine. Daneben gibt es Posten, die in der Werbung selten auftauchen und am Ende trotzdem auf deiner Rechnung landen:
 
@@ -50,7 +50,7 @@ Der Stundenpreis ist das eine. Daneben gibt es Posten, die in der Werbung selten
 
 Diese Dinge machen nicht den Trainer aus, aber sie entscheiden mit, was du am Monatsende wirklich zahlst.
 
-### Teuer ist nicht automatisch gut, billig nicht automatisch schlecht
+## Teuer ist nicht automatisch gut, billig nicht automatisch schlecht
 
 Der Preis allein sagt dir nicht, ob ein Trainer zu euch passt. Viel wichtiger ist, was du dafür bekommst. Worauf ich an deiner Stelle achten würde:
 
@@ -61,7 +61,7 @@ Der Preis allein sagt dir nicht, ob ein Trainer zu euch passt. Viel wichtiger is
 
 Ein faires, ehrliches Gespräch vorab sagt dir oft mehr als jede Preisliste. Genau deshalb ist mein Kennenlerngespräch kostenlos und unverbindlich.
 
-### Wie ich es bei mir handhabe
+## Wie ich es bei mir handhabe
 
 Damit du eine konkrete Vorstellung hast, hier meine Preise als Beispiel. Ich arbeite mobil und komme zu dir, statt dich auf einen Hundeplatz zu bestellen. Unterwegs bin ich in [Kiel](/hundeschule-kiel/), [Rendsburg](/hundeschule-rendsburg/), [Eckernförde](/hundeschule-eckernfoerde/) und [Neumünster](/hundeschule-neumuenster/).
 
@@ -73,7 +73,7 @@ Damit du eine konkrete Vorstellung hast, hier meine Preise als Beispiel. Ich arb
 
 Keine Verträge, kein Abo, du buchst, was ihr wirklich braucht. Die komplette Übersicht mit allen Paketen findest du auf meiner [Preisseite](/preise/). Wenn du wissen willst, was für euch Sinn ergibt, erzähl mir im [kostenlosen Kennenlerngespräch](/anamnesegesprach/) kurz, was bei euch los ist.
 
-### Häufige Fragen zu den Kosten
+## Häufige Fragen zu den Kosten
 
 **Was kostet eine Hundeschule im Monat?**
 Das hängt davon ab, wie oft ihr trainiert. Wer alle zwei Wochen eine Einzelstunde nimmt, liegt bei vielleicht 150 bis 200 Euro im Monat. In der Gruppe ist es deutlich weniger. Bei akutem Problemverhalten ist es am Anfang oft intensiver und wird dann weniger, sobald es läuft.
